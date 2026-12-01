@@ -81,7 +81,8 @@ Si la API no responde en 4 segundos, la página usa la lógica local y lo indica
    - Si definiste `API_TOKEN`, agrega el header `Authorization: Bearer <token>`.
    - Instrucción para Fin: responder con `mensaje`; usar `estado`, `factible` y `planes` para decidir el siguiente paso.
 2. Crea un segundo connector, POST `/api/leads`, con `rut`, `nombre`, `telefono`, `email`, `estado`, `consulta_id` y `plan`, para dejar la solicitud.
-3. En las páginas, reemplaza `window.openSupportAgent` por el lanzador de Intercom, por ejemplo `Intercom('showNewMessage', '¿Tengo fibra en ' + direccion + '?')`. Hoy esa función abre el chat simulado.
+3. Las dos páginas ya cargan el Messenger de Intercom (app `jbvl0ps9`). Cuando arranca, los botones de ayuda abren Fin con la pregunta escrita (`showNewMessage`) y se ocultan los lanzadores simulados. Si Fin no carga, o con `?agente=simulado` en la URL, queda el chat simulado de respaldo.
+4. Para que un visitante anónimo pueda escribirle a Fin, el workspace de Intercom debe permitir que los visitantes inicien conversaciones; hoy responde `inbound_conversations_disabled: true`.
 
 ## Datos personales
 

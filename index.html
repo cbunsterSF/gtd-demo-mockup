@@ -151,6 +151,7 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
 .float a:hover,.float button:hover{width:88px}
 .float .wa{background:var(--green)}.float .ph{background:var(--blue-400)}.float .ch{background:var(--red)}
 .float svg{stroke-width:1.5}
+.fin-on .float .ch{display:none}
 .opinion{position:fixed;left:0;top:52%;z-index:var(--z-float);display:flex;align-items:center;background:var(--orange);color:#fff;border-radius:0 18px 18px 0;overflow:hidden;width:76px;height:76px;transition:width .35s var(--ease)}
 .opinion:hover,.opinion:focus-visible{width:232px}
 .opinion svg{font-size:44px;flex:none;margin-left:16px;stroke-width:1.5}
@@ -408,6 +409,7 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
   .float a,.float button{width:52px;height:52px;font-size:26px;border-radius:16px 0 0 16px}
   .float a:hover,.float button:hover{width:52px}
   .float .ph{display:none}
+  .fin-on .float{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   .mock-tape{--stripe:14px;font-size:13px;gap:8px}
   .mock-tape__long{display:none}
   .mock-tape__short{display:inline}
@@ -1205,17 +1207,23 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
     else if (/ejecutivo|humano|persona|llam/.test(q)) botSay('Te conecto con un ejecutivo. También puedes escribirnos por WhatsApp al <b>+56 9 6761 9001</b> o llamar al <b>600 950 5000</b>.');
     else botSay('Entiendo. Puedo ayudarte con contratación, pagos o soporte técnico.', () => chips(['Contratar Internet Fibra', 'Pagar mi cuenta', 'Mi internet está lento']));
   }
-  /* Punto de integración con el agente (Fin / Intercom).
-     Hoy abre el chat simulado de esta demo. Cuando tengamos el código de Fin,
-     se reemplaza el cuerpo por: Intercom('showNewMessage', AGENT_MSG) */
+  /* Punto de integración con el agente: abre Fin con el mensaje de clave bloqueada ya escrito. */
   let agentRut = '';
   const AGENT_MSG = 'No puedo entrar a la Sucursal Virtual y no pude recuperar mi clave. ¿Me ayudan a restablecerla?';
+  /* Agente Fin (Intercom). Si el widget arrancó, la ayuda de la página abre Fin.
+     Si no carga (sin red, dominio no autorizado en Intercom o ?agente=simulado), queda el chat simulado. */
+  const finOn = () => !/[?&]agente=simulado\b/.test(location.search) && typeof window.Intercom === 'function'
+    && !!document.querySelector('.intercom-lightweight-app, iframe[name="intercom-launcher-frame"], #intercom-container');
+  const finUpdate = () => { if (finOn()) window.Intercom('update'); };
+  (function waitFin(n) { if (finOn()) document.documentElement.classList.add('fin-on'); else if (n) setTimeout(() => waitFin(n - 1), 500); })(24);
   window.openSupportAgent = ({ rut = '' } = {}) => {
-    agentRut = rut;
-    greeted = true; setDrawer(false); closeMega(); setChat(true);
+    agentRut = rut; setDrawer(false); closeMega();
+    if (finOn()) { window.Intercom('showNewMessage', AGENT_MSG); return; }
+    greeted = true; setChat(true);
     ask(AGENT_MSG);
   };
-  document.addEventListener('click', e => { const t = e.target.closest('[data-chat]'); if (t) { e.preventDefault(); setDrawer(false); closeMega(); setChat(true); } });
+  document.addEventListener('click', e => { const t = e.target.closest('[data-chat]'); if (t) { e.preventDefault(); setDrawer(false); closeMega(); if (finOn()) window.Intercom('show'); else setChat(true); } });
+  addEventListener('hashchange', finUpdate);
   $('[data-close-chat]').addEventListener('click', () => setChat(false));
   $('#chat-form').addEventListener('submit', e => { e.preventDefault(); const i = $('#chat-in'); if (i.value.trim()) { ask(i.value.trim()); i.value = ''; } });
 
@@ -1228,6 +1236,19 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
     }
   });
 })();
+</script>
+<!-- Agente Fin (Intercom). Código entregado por el equipo para la demo. -->
+<script>
+  // We pre-filled your app ID in the widget URL: 'https://widget.intercom.io/widget/jbvl0ps9'
+  (function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/jbvl0ps9';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
+</script>
+<script>
+  if (!/[?&]agente=simulado\b/.test(location.search)) {
+    window.Intercom("boot", {
+      api_base: "https://api-iam.intercom.io",
+      app_id: "jbvl0ps9",
+    });
+  }
 </script>
 </body>
 </html>

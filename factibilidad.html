@@ -192,6 +192,7 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 18px;border-radius:28px;background:var(--blue-500);color:#fff;font-family:var(--font-head);font-weight:700;box-shadow:0 16px 30px -12px rgba(5,14,50,.55)}
 .fab svg{font-size:24px}
 .fab:hover{background:var(--blue-600)}
+.fin-on .fab,.fin-on .chat{display:none}
 .chat{position:fixed;right:24px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));background:#fff;border-radius:22px;box-shadow:0 30px 70px -20px rgba(5,14,50,.55);z-index:50;overflow:hidden;transform:translateY(16px) scale(.97);opacity:0;visibility:hidden;transition:transform .28s var(--ease),opacity .22s,visibility 0s .28s;transform-origin:bottom right}
 .chat.open{transform:none;opacity:1;visibility:visible;transition:transform .28s var(--ease),opacity .22s}
 .chat__head{background:var(--blue-600);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
@@ -685,6 +686,12 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
   }
 
   /* ───── Estado ───── */
+  /* Agente Fin (Intercom). Si el widget arrancó, la ayuda de la página abre Fin.
+     Si no carga (sin red, dominio no autorizado en Intercom o ?agente=simulado), queda el chat simulado. */
+  const finOn = () => !/[?&]agente=simulado\b/.test(location.search) && typeof window.Intercom === 'function'
+    && !!document.querySelector('.intercom-lightweight-app, iframe[name="intercom-launcher-frame"], #intercom-container');
+  const finUpdate = () => { if (finOn()) window.Intercom('update'); };
+  (function waitFin(n) { if (finOn()) document.documentElement.classList.add('fin-on'); else if (n) setTimeout(() => waitFin(n - 1), 500); })(24);
   const S = { step: 1, res: null, plan: null, addr: null };
   const fiber = $('#fiber');
   function goto(n) {
@@ -698,6 +705,7 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
     const h = $(`#p${n} [tabindex="-1"]`); if (h) h.focus({ preventScroll: true });
     const top = $('.hero').getBoundingClientRect().bottom + scrollY - 12;
     if (scrollY > top) scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    finUpdate();
   }
   const setSum = (id, txt) => { const el = $(id); el.textContent = txt || '—'; el.classList.toggle('muted', !txt); };
   function resetSum() { setSum('#s-dir', ''); $('#s-dir').textContent = 'Aún sin ingresar'; setSum('#s-fac', ''); $('#s-fac').textContent = 'Pendiente'; setSum('#s-plan', ''); $('#s-plan').textContent = 'Por elegir'; setSum('#s-inst', ''); $('#s-inst').textContent = 'Por confirmar'; }
@@ -862,11 +870,9 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
   }
   $$('[data-restart]').forEach(b => b.addEventListener('click', restart));
 
-  /* ───── Chat (simulación del agente de Fin) ─────
-     Punto de integración: window.openSupportAgent({ reason, direccion })
-     Con Fin instalado se reemplaza el cuerpo por:
-       Intercom('showNewMessage', `¿Tienen fibra en ${direccion}?`)
-     y el agente consulta GET /api/factibilidad con el conector de datos. */
+  /* ───── Chat simulado (respaldo cuando Fin no carga) ─────
+     window.openSupportAgent({ reason, direccion }) abre Fin con la pregunta escrita;
+     Fin consulta GET /api/factibilidad con su conector de datos. */
   const chat = $('#chat'), log = $('#chat-log'), fab = $('#fab');
   let greeted = false, pend = {};
   function setChat(open) {
@@ -926,6 +932,7 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
     } else chips([[CTA[r.estado], () => { toLead(); botSay('Completa tus datos en el formulario y quedará registrada la solicitud.'); }], again]);
   }
   window.openSupportAgent = ({ direccion = '' } = {}) => {
+    if (finOn()) { window.Intercom('showNewMessage', direccion ? `¿Tienen fibra en ${direccion}?` : '¿Tienen fibra en mi dirección?'); return; }
     setChat(true);
     if (direccion) { bub(esc(`¿Tienen fibra en ${direccion}?`), 'me'); handle(direccion); }
   };
@@ -942,6 +949,19 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
   const q = Object.fromEntries(new URLSearchParams(location.search));
   if (q.comuna || q.calle) { fillForm(q); if (q.comuna && q.calle && q.numero) runCheck(readAddr()); }
 })();
+</script>
+<!-- Agente Fin (Intercom). Código entregado por el equipo para la demo. -->
+<script>
+  // We pre-filled your app ID in the widget URL: 'https://widget.intercom.io/widget/jbvl0ps9'
+  (function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/jbvl0ps9';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
+</script>
+<script>
+  if (!/[?&]agente=simulado\b/.test(location.search)) {
+    window.Intercom("boot", {
+      api_base: "https://api-iam.intercom.io",
+      app_id: "jbvl0ps9",
+    });
+  }
 </script>
 </body>
 </html>
