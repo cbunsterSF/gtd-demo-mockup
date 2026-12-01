@@ -10,7 +10,7 @@ Mockup de demostración (no oficial) de Gtd Hogar, hecho para una presentación 
 
 | Página | Qué muestra |
 | --- | --- |
-| `index.html` | Portada de Gtd Hogar. Incluye el flujo de Sucursal Virtual con recuperación de clave fallida que termina en "Hablar con un agente". |
+| `index.html` | Portada de Gtd Hogar. Incluye el flujo de Sucursal Virtual con recuperación de clave fallida que termina en "Hablar con un agente". El agente verifica un correo nuevo con un código antes de restablecer la clave. |
 | `factibilidad.html` | Validación de factibilidad de fibra en 4 pasos (factibilidad, plan, datos, confirmación) y un chat que responde "¿tengo fibra en mi dirección?". Se llega desde "Consulta cobertura" en la portada. |
 
 ### Direcciones de la demo
@@ -68,6 +68,14 @@ curl -X POST http://localhost:3000/api/verificacion/validar \
 - Límites: 3 envíos por correo y 10 por IP cada 10 minutos, y 5 códigos incorrectos por correo. Pasado el límite responde 429.
 - No usa base de datos: el código se calcula con HMAC a partir del correo, el motivo y la hora. Los límites viven en memoria, así que en un deploy con varias instancias (Vercel) son aproximados. Para producción, guárdalos en Redis o en una base de datos.
 - Las respuestas muestran el correo enmascarado (`a**@example.com`) y el servidor no escribe correos en los logs.
+
+### En la portada
+
+Cuando falla la recuperación de clave y el cliente pasa al agente, el agente pide el RUT y un correo actualizado. Después envía el código con `/api/verificacion/enviar`, lo valida con `/api/verificacion/validar` y solo entonces entrega la clave temporal `Gtd-4821`.
+
+- Se ve en el chat simulado: abre la portada con `?agente=simulado`. Con Fin activo, Fin hace estos pasos con los connectors.
+- La portada elige la API con la misma regla que `factibilidad.html`: en GitHub Pages usa la lógica local; en un host con `/api` usa esa API; `?api=https://<tu-deploy>` usa otra.
+- En modo simulado o local, el chat muestra el código en una nota amarilla de demo y un botón "Mi código es …".
 
 ### Modo simulado y envío real
 

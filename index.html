@@ -370,6 +370,8 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
 .bub--bot{background:#fff;border-bottom-left-radius:4px;align-self:flex-start;box-shadow:0 2px 6px rgba(5,14,50,.06)}
 .bub--me{background:var(--blue-500);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.bub--note{background:#fff8d6;color:#5c4b00;font-size:13px;align-self:flex-start;border:1px dashed #d9bd4a;border-radius:10px}
+.bub--note b{letter-spacing:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{border:1.5px solid var(--blue-400);color:var(--blue-600);background:#fff;padding:6px 12px;border-radius:18px;font-size:14px;font-weight:600}
 .chips button:hover{background:var(--blue-500);color:#fff;border-color:var(--blue-500)}
@@ -1188,12 +1190,14 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
   function setChat(o) { chat.classList.toggle('open', o); chat.setAttribute('aria-hidden', !o); if (o) { if (!greeted) { greeted = true; botSay('¡Hola! Soy el asistente de Gtd. ¿En qué te puedo ayudar hoy?', () => chips(['Contratar Internet Fibra', 'Pagar mi cuenta', 'Mi internet está lento', 'Hablar con un ejecutivo'])); } setTimeout(() => $('#chat-in').focus(), 200); } }
   function ask(t) {
     $$('.chips', log).forEach(c => c.remove()); add(t.replace(/</g, '&lt;'), 'me'); const q = t.toLowerCase();
+    if (/ir a sucursal/.test(q)) setStep(null);
+    else if (verifStep(t, q)) return;
     const rutIn = (t.match(/\d{1,2}\.?\d{3}\.?\d{3}-?[\dkK]/) || [''])[0];
     if (/ir a sucursal/.test(q)) { botSay('Te abro la Sucursal Virtual. Usa tu RUT y la clave temporal.', () => setTimeout(() => { setChat(false); openModal('branch', { rut: agentRut }); }, 500)); return; }
     if (rutIn && (/^mi rut es/.test(q) || validRut(t.trim()))) {
       if (!validRut(rutIn)) { botSay('Ese RUT no es válido. Revisa el dígito verificador y escríbelo de nuevo.'); return; }
       agentRut = fmtRut(rutIn);
-      botSay(`Gracias. Validé tu identidad con el RUT <b>${agentRut}</b>, restablecí tu clave y actualicé tus datos de contacto.<br><br>Tu clave temporal es <b>${DEMO_TEMP_PASS}</b>. Al entrar te pediremos crear una nueva.`, () => { loginFails = 0; chips(['Ir a Sucursal Virtual']); });
+      botSay(`Gracias. Encontré tu cuenta con el RUT <b>${agentRut}</b>, pero tu correo y tu celular registrados no reciben mensajes.<br><br>¿A qué correo te envío tu clave temporal? Primero te mandaré un código para confirmar que es tuyo.`, () => { setStep('email'); chips(['ana@example.com']); });
       return;
     }
     if (/sucursal|clave|contraseña|resete|restablec/.test(q)) { botSay('Te ayudo a restablecer tu clave. Primero necesito validar tu identidad: confirma el RUT del titular.', () => chips([`Mi RUT es ${agentRut || '12.345.678-5'}`])); return; }
@@ -1207,6 +1211,115 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
     else if (/ejecutivo|humano|persona|llam/.test(q)) botSay('Te conecto con un ejecutivo. También puedes escribirnos por WhatsApp al <b>+56 9 6761 9001</b> o llamar al <b>600 950 5000</b>.');
     else botSay('Entiendo. Puedo ayudarte con contratación, pagos o soporte técnico.', () => chips(['Contratar Internet Fibra', 'Pagar mi cuenta', 'Mi internet está lento']));
   }
+  /* ───── Verificación de correo (API /api/verificacion) ─────
+     ?api=https://tu-deploy.vercel.app  → usa esa API
+     ?api=local                         → usa la lógica incluida en la página
+     Sin parámetro: en GitHub Pages o archivo local usa la lógica incluida;
+     en un servidor con /api (Vercel, Heroku, node server.js) usa esa API. */
+  const escH = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const apiParam = new URLSearchParams(location.search).get('api');
+  let VAPI = null;
+  if (apiParam && apiParam !== 'local') VAPI = apiParam.replace(/\/+$/, '').replace(/\/api$/, '') + '/api';
+  else if (!apiParam && location.protocol.startsWith('http') && !/github\.io$/.test(location.hostname)) VAPI = '/api';
+  const maskMail = e => { const [u, d] = e.split('@'); return u[0] + '*'.repeat(Math.max(2, Math.min(u.length - 1, 5))) + '@' + d; };
+  const localVerif = (() => {
+    const codes = new Map();
+    return {
+      enviar: ({ email }) => {
+        const codigo = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+        codes.set(email, { codigo, exp: Date.now() + 600000, fallos: 0 });
+        return { ok: true, enviado: false, modo: 'local', destino_enmascarado: maskMail(email), expira_en_segundos: 600, codigo_demo: codigo };
+      },
+      validar: ({ email, codigo }) => {
+        const c = codes.get(email);
+        if (!c) return { ok: false, error: { codigo: 'CODIGO_INCORRECTO', mensaje: 'El código no coincide. Pide un código nuevo.' } };
+        if (Date.now() > c.exp) return { ok: false, error: { codigo: 'CODIGO_EXPIRADO', mensaje: 'Ese código ya venció. Pide uno nuevo.' } };
+        if (c.codigo !== codigo) {
+          const quedan = 5 - ++c.fallos;
+          if (quedan <= 0) { codes.delete(email); return { ok: false, error: { codigo: 'DEMASIADOS_INTENTOS', mensaje: 'Hubo demasiados intentos con códigos incorrectos. Pide un código nuevo.' } }; }
+          return { ok: false, error: { codigo: 'CODIGO_INCORRECTO', mensaje: `El código no coincide. Te ${quedan === 1 ? 'queda 1 intento' : `quedan ${quedan} intentos`}.` } };
+        }
+        codes.delete(email);
+        return { ok: true, verificado: true, destino_enmascarado: maskMail(email) };
+      }
+    };
+  })();
+  async function verif(accion, data) {
+    data = { ...data, motivo: 'recuperar_clave' };
+    if (VAPI) {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 9000);
+      try {
+        const r = await fetch(`${VAPI}/verificacion/${accion}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctl.signal });
+        clearTimeout(t);
+        if ((r.headers.get('content-type') || '').includes('json') && r.status !== 404 && r.status !== 405) return await r.json();
+      } catch (e) { clearTimeout(t); }
+      VAPI = null; /* sin API: sigue con la lógica local */
+    }
+    return localVerif[accion](data);
+  }
+  /* Pasos del agente simulado: null → 'email' → 'code' → null */
+  let agentStep = null, agentMail = '', demoCode = '';
+  const chatIn = () => $('#chat-in');
+  function setStep(step) {
+    agentStep = step;
+    const i = chatIn();
+    i.placeholder = step === 'email' ? 'Escribe tu correo…' : step === 'code' ? 'Escribe el código de 6 dígitos…' : 'Escribe tu mensaje…';
+    if (step === 'code') i.setAttribute('inputmode', 'numeric'); else i.removeAttribute('inputmode');
+  }
+  async function botWait(fn) {
+    const t = add('<span class="typing"><i></i><i></i><i></i></span>');
+    const [res] = await Promise.all([fn(), new Promise(r => setTimeout(r, reduce ? 50 : 700))]);
+    t.remove(); return res;
+  }
+  const say = html => { add(html); log.scrollTop = log.scrollHeight; };
+  async function sendCode(email) {
+    agentMail = email; demoCode = '';
+    const r = await botWait(() => verif('enviar', { email }));
+    if (!r.ok) {
+      say(escH(r.error.mensaje));
+      if (r.error.codigo === 'CORREO_INVALIDO' || r.error.codigo === 'DOMINIO_NO_PERMITIDO') { setStep('email'); chips(['ana@example.com']); }
+      else { setStep(null); chips(['Hablar con un ejecutivo']); }
+      return;
+    }
+    const min = Math.ceil(r.expira_en_segundos / 60);
+    say(`Te envié un código de 6 dígitos a <b>${escH(r.destino_enmascarado)}</b>. Vence en ${min} minutos. Escríbemelo aquí para confirmar que el correo es tuyo.`);
+    if (r.codigo_demo) {
+      add(`Demo: no se envió ningún correo (${r.modo === 'local' ? 'lógica local de la página' : 'API en modo simulado'}). El código es <b>${escH(r.codigo_demo)}</b>.`, 'note');
+      demoCode = r.codigo_demo; setStep('code'); chips([`Mi código es ${r.codigo_demo}`, 'Enviar otro código']);
+    } else { setStep('code'); chips(['Enviar otro código', 'Cambiar el correo']); }
+    log.scrollTop = log.scrollHeight;
+  }
+  async function checkCode(codigo) {
+    const r = await botWait(() => verif('validar', { email: agentMail, codigo }));
+    if (r.ok && r.verificado) {
+      setStep(null); loginFails = 0; demoCode = '';
+      say(`Listo, verifiqué tu correo <b>${escH(r.destino_enmascarado)}</b> y lo dejé como tu correo de contacto. Restablecí tu clave.<br><br>Tu clave temporal es <b>${DEMO_TEMP_PASS}</b>. Al entrar te pediremos crear una nueva.`);
+      chips(['Ir a Sucursal Virtual']); return;
+    }
+    say(escH(r.error.mensaje));
+    const retry = r.error.codigo === 'CODIGO_INCORRECTO' && !/Pide/.test(r.error.mensaje);
+    chips(retry ? [...(demoCode ? [`Mi código es ${demoCode}`] : []), 'Enviar otro código', 'Cambiar el correo'] : ['Enviar otro código']);
+  }
+  /* Devuelve true si el mensaje lo atendió el paso de verificación */
+  function verifStep(t, q) {
+    if (!agentStep) return false;
+    if (/cambiar (el )?correo/.test(q)) { setStep('email'); botSay('Claro. ¿A qué correo te envío el código?', () => chips(['ana@example.com'])); return true; }
+    if (/(enviar|envía|manda|reenv).*(código|codigo)|otro código|otro codigo/.test(q) && agentMail) { sendCode(agentMail); return true; }
+    if (agentStep === 'email') {
+      const m = t.match(/[^\s@<>"',;:()]+@[^\s@<>"',;:()]+\.[a-z]{2,}/i);
+      if (m) { sendCode(m[0].toLowerCase()); return true; }
+      botSay('Necesito un correo para enviarte el código, por ejemplo nombre@correo.cl.', () => chips(['ana@example.com']));
+      return true;
+    }
+    if (agentStep === 'code') {
+      const m = t.replace(/[\s.-]/g, '').match(/\d{6}/);
+      if (m) { checkCode(m[0]); return true; }
+      botSay('El código tiene 6 dígitos y llegó a tu correo. Escríbelo aquí o pide que te envíe otro.', () => chips(['Enviar otro código', 'Cambiar el correo']));
+      return true;
+    }
+    return false;
+  }
+
   /* Punto de integración con el agente: abre Fin con el mensaje de clave bloqueada ya escrito. */
   let agentRut = '';
   const AGENT_MSG = 'No puedo entrar a la Sucursal Virtual y no pude recuperar mi clave. ¿Me ayudan a restablecerla?';
