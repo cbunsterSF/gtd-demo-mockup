@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "cliente_verificado": true,
+  "rut": "13.579.246-2",
+  "nombre": "Sofía",
+  "cantidad_servicios": 1,
+  "servicios": [
+    {
+      "bpi": "BPI-4061395",
+      "tipo": "Internet Fibra",
+      "plan": "Fibra 600",
+      "velocidad_contratada_mbps": 600,
+      "direccion": "Los Leones 1300, depto 34, Providencia",
+      "comuna": "Providencia",
+      "estado_servicio": "suspendido_por_deuda",
+      "deuda_clp": 31980
+    }
+  ],
+  "mensaje": "Gracias, Sofía. Encontré tu servicio Fibra 600 en Los Leones 1300, depto 34, Providencia."
+}

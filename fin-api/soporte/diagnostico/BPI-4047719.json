@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "bpi": "BPI-4047719",
+  "plan": "Fibra Pro 2000",
+  "velocidad_contratada_mbps": 2000,
+  "diagnosticado_en": "2026-12-01T21:43:47.226Z",
+  "hallazgo": "SIN_SENAL_OPTICA",
+  "accion_sugerida": "visita_tecnica",
+  "reinicio_resuelve": false,
+  "ont": {
+    "estado": "sin_senal",
+    "luz_los": "roja",
+    "potencia_dbm": null,
+    "ultima_senal": "2026-12-01T16:13:47.226Z"
+  },
+  "router": {
+    "estado": "en_linea",
+    "internet": "sin_conexion"
+  },
+  "mensaje": "Tu equipo no está recibiendo señal de fibra (luz LOS roja) y en tu sector no hay fallas. Suele ser un problema físico en el cable de fibra o la roseta. Reiniciar no lo resuelve: necesitamos una visita técnica."
+}

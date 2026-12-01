@@ -103,6 +103,13 @@ curl -X POST http://localhost:3000/api/soporte/cliente \
 - El diagnóstico devuelve `hallazgo` (qué encontró) y `accion_sugerida` (qué hacer). Después de un reinicio, envía el `reinicio_id` al diagnóstico para confirmar que se resolvió.
 - La sesión se firma con `SOPORTE_SECRET` (o `VERIFICACION_SECRET`). Defínela en el host.
 
+### Modo solo GitHub (sin servidor)
+
+`fin-api/soporte/` tiene las mismas respuestas en archivos JSON, servidos por GitHub Pages en `https://cbunstersf.github.io/gtd-demo-mockup/fin-api/soporte/`. Fin los llama con GET, por ejemplo `.../cliente/12.345.678-5/1208.json` o `.../diagnostico/BPI-4021187.json`. Las rutas están en [`fin-api/soporte/index.json`](fin-api/soporte/index.json) y en la sección 3b de la guía.
+
+- No tiene sesión ni token, y las acciones devuelven siempre la misma respuesta.
+- Los archivos se generan con `node scripts/build-fin-api.js`. La GitHub Action [`fin-api.yml`](.github/workflows/fin-api.yml) los regenera cada día para que las visitas tengan las fechas del día.
+
 ### En la portada
 
 Cuando falla la recuperación de clave y el cliente pasa al agente, el agente pide el RUT y un correo actualizado. Después envía el código con `/api/verificacion/enviar`, lo valida con `/api/verificacion/validar` y solo entonces entrega la clave temporal `Gtd-4821`.

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "cliente_verificado": true,
+  "rut": "18.234.567-9",
+  "nombre": "Javiera",
+  "cantidad_servicios": 1,
+  "servicios": [
+    {
+      "bpi": "BPI-4047719",
+      "tipo": "Internet Fibra",
+      "plan": "Fibra Pro 2000",
+      "velocidad_contratada_mbps": 2000,
+      "direccion": "Av. Apoquindo 4500, depto 802, Las Condes",
+      "comuna": "Las Condes",
+      "estado_servicio": "activo"
+    }
+  ],
+  "mensaje": "Gracias, Javiera. Encontré tu servicio Fibra Pro 2000 en Av. Apoquindo 4500, depto 802, Las Condes."
+}

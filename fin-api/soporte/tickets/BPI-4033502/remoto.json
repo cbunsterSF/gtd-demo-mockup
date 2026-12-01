@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "error": {
+    "codigo": "FALLA_MASIVA_ACTIVA",
+    "mensaje": "Este servicio está dentro de una falla masiva: no se abre un reclamo individual. Ofrece avisar cuando se resuelva."
+  }
+}

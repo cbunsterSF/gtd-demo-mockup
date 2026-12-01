@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "falla_id": "FM-25118",
+  "bpi": "BPI-4033502",
+  "canal": "sms",
+  "guardado": false,
+  "mensaje": "Listo, te aviso por SMS apenas se resuelva la falla. Si en 3 horas sigues sin servicio, escríbeme y lo reviso."
+}

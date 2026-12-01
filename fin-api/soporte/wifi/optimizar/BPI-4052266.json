@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "bpi": "BPI-4052266",
+  "reinicio_wifi_segundos": 30,
+  "cambios": [
+    {
+      "ajuste": "canal_2_4ghz",
+      "antes": 6,
+      "despues": 1
+    },
+    {
+      "ajuste": "canal_5ghz",
+      "antes": 36,
+      "despues": 149
+    },
+    {
+      "ajuste": "band_steering",
+      "antes": false,
+      "despues": true
+    }
+  ],
+  "recomendaciones": [
+    "Conecta el televisor y el computador a la red de 5 GHz o por cable.",
+    "Deja el router en un lugar alto y despejado, lejos de microondas y muebles metálicos.",
+    "Si en algunas piezas la señal sigue débil, un sistema mesh (por ejemplo, router eero Wi-Fi 7) extiende la cobertura."
+  ],
+  "mensaje": "Optimicé tu Wi-Fi: cambié a canales menos usados y activé la banda inteligente, que mueve los dispositivos compatibles a 5 GHz. La red se corta unos 30 segundos. Prueba de nuevo y cuéntame cómo va."
+}

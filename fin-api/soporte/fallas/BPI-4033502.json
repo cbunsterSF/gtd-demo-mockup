@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "falla_masiva": true,
+  "comuna": "Ñuñoa",
+  "falla": {
+    "id": "FM-25118",
+    "comuna": "Ñuñoa",
+    "sector": "Av. Grecia entre Av. Pedro de Valdivia y Av. Ramón Cruz",
+    "tipo": "Corte de fibra troncal",
+    "servicios_afectados": [
+      "internet",
+      "tv",
+      "telefonia"
+    ],
+    "solucion_estimada": "en unas 2 a 3 horas"
+  },
+  "mensaje": "Hay una falla masiva en Ñuñoa (Av. Grecia entre Av. Pedro de Valdivia y Av. Ramón Cruz): corte de fibra troncal. Nuestro equipo ya está trabajando y estimamos que el servicio vuelva en unas 2 a 3 horas. No necesitas reiniciar tus equipos ni pedir una visita."
+}

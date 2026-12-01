@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "cliente_verificado": true,
+  "rut": "15.678.234-3",
+  "nombre": "Carlos",
+  "cantidad_servicios": 1,
+  "servicios": [
+    {
+      "bpi": "BPI-4033502",
+      "tipo": "Internet Fibra",
+      "plan": "Fibra 600",
+      "velocidad_contratada_mbps": 600,
+      "direccion": "Av. Grecia 1850, Ñuñoa",
+      "comuna": "Ñuñoa",
+      "estado_servicio": "activo"
+    }
+  ],
+  "mensaje": "Gracias, Carlos. Encontré tu servicio Fibra 600 en Av. Grecia 1850, Ñuñoa."
+}

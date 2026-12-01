@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "error": {
+    "codigo": "FALLA_MASIVA_ACTIVA",
+    "mensaje": "Hay una falla masiva en el sector; reiniciar no ayuda. Informa la falla y el horario estimado."
+  }
+}

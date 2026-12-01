@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "bpi": "BPI-4021187",
+  "plan": "Fibra 800",
+  "velocidad_contratada_mbps": 800,
+  "diagnosticado_en": "2026-12-01T21:43:47.226Z",
+  "hallazgo": "SIN_PROBLEMAS",
+  "accion_sugerida": "confirmar_con_cliente",
+  "ont": {
+    "estado": "en_linea",
+    "potencia_dbm": -19.8
+  },
+  "router": {
+    "estado": "en_linea",
+    "internet": "conectado",
+    "uptime_minutos": 3
+  },
+  "wifi": {
+    "banda_2_4ghz": {
+      "dispositivos": 4,
+      "canal": 6,
+      "ocupacion_canal_pct": 35
+    },
+    "banda_5ghz": {
+      "dispositivos": 6,
+      "canal": 149,
+      "ocupacion_canal_pct": 15
+    },
+    "band_steering": true
+  },
+  "velocidad": {
+    "medida_en_puerto_mbps": 776,
+    "porcentaje_del_plan": 97
+  },
+  "mensaje": "Tu router volvió a conectarse. Mido 776 Mbps en el equipo, el 97% de tu plan. ¿Puedes revisar si ya navegas bien?"
+}

@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "cliente_verificado": true,
+  "rut": "16.543.210-K",
+  "nombre": "Pedro",
+  "cantidad_servicios": 2,
+  "servicios": [
+    {
+      "bpi": "BPI-4052266",
+      "tipo": "Internet Fibra",
+      "plan": "Fibra 800",
+      "velocidad_contratada_mbps": 800,
+      "direccion": "Av. Vitacura 3520, depto 61, Vitacura",
+      "comuna": "Vitacura",
+      "estado_servicio": "activo"
+    },
+    {
+      "bpi": "BPI-4058840",
+      "tipo": "Internet Fibra",
+      "plan": "Fibra 600",
+      "velocidad_contratada_mbps": 600,
+      "direccion": "Av. Larraín 6200, La Reina",
+      "comuna": "La Reina",
+      "estado_servicio": "activo"
+    }
+  ],
+  "mensaje": "Gracias, Pedro. Veo 2 servicios a tu nombre: Av. Vitacura 3520, depto 61, Vitacura y Av. Larraín 6200, La Reina. ¿Cuál tiene el problema?"
+}

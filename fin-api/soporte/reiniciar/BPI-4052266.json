@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "bpi": "BPI-4052266",
+  "equipo": "router",
+  "reinicio_id": "RB-2266-TPDZ0Z",
+  "tiempo_estimado_segundos": 120,
+  "mensaje": "Listo, envié el reinicio a tu router. Las luces se apagan y vuelven en unos 2 minutos. Avísame cuando la luz de internet esté encendida y lo reviso."
+}

@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "error": {
+    "codigo": "SERVICIO_SUSPENDIDO",
+    "mensaje": "El servicio está suspendido por deuda; reiniciar no lo resuelve. Primero hay que regularizar el pago."
+  }
+}

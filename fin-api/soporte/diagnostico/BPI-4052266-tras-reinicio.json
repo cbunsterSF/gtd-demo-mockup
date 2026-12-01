@@ -1,0 +1,39 @@
+{
+  "ok": true,
+  "bpi": "BPI-4052266",
+  "plan": "Fibra 800",
+  "velocidad_contratada_mbps": 800,
+  "diagnosticado_en": "2026-12-01T21:43:47.226Z",
+  "hallazgo": "WIFI_CONGESTIONADO",
+  "accion_sugerida": "optimizar_wifi",
+  "ont": {
+    "estado": "en_linea",
+    "potencia_dbm": -18.9
+  },
+  "router": {
+    "estado": "en_linea",
+    "internet": "conectado",
+    "modelo": "Router Wi-Fi 6",
+    "uptime_dias": 12
+  },
+  "velocidad": {
+    "medida_en_puerto_mbps": 784,
+    "porcentaje_del_plan": 98
+  },
+  "wifi": {
+    "banda_2_4ghz": {
+      "dispositivos": 17,
+      "canal": 6,
+      "ocupacion_canal_pct": 91,
+      "senal_mas_debil_dbm": -79
+    },
+    "banda_5ghz": {
+      "dispositivos": 2,
+      "canal": 36,
+      "ocupacion_canal_pct": 22
+    },
+    "band_steering": false,
+    "redes_vecinas_mismo_canal": 14
+  },
+  "mensaje": "La velocidad llega completa a tu router (784 Mbps), así que el problema está en el Wi-Fi: 17 dispositivos usan la banda de 2,4 GHz y ese canal está saturado por 14 redes vecinas. Puedo optimizar tu Wi-Fi a distancia ahora."
+}

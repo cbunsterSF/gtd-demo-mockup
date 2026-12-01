@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "comuna": "Providencia",
+  "bloques": [
+    {
+      "bloque_id": "2026-12-02-AM",
+      "fecha": "2026-12-02",
+      "dia": "miércoles, 2 de diciembre",
+      "horario": "09:00 a 13:00"
+    },
+    {
+      "bloque_id": "2026-12-02-PM",
+      "fecha": "2026-12-02",
+      "dia": "miércoles, 2 de diciembre",
+      "horario": "14:00 a 18:00"
+    },
+    {
+      "bloque_id": "2026-12-03-AM",
+      "fecha": "2026-12-03",
+      "dia": "jueves, 3 de diciembre",
+      "horario": "09:00 a 13:00"
+    },
+    {
+      "bloque_id": "2026-12-03-PM",
+      "fecha": "2026-12-03",
+      "dia": "jueves, 3 de diciembre",
+      "horario": "14:00 a 18:00"
+    },
+    {
+      "bloque_id": "2026-12-04-AM",
+      "fecha": "2026-12-04",
+      "dia": "viernes, 4 de diciembre",
+      "horario": "09:00 a 13:00"
+    },
+    {
+      "bloque_id": "2026-12-04-PM",
+      "fecha": "2026-12-04",
+      "dia": "viernes, 4 de diciembre",
+      "horario": "14:00 a 18:00"
+    }
+  ],
+  "mensaje": "Tengo estos horarios para la visita técnica: miércoles, 2 de diciembre de 09:00 a 13:00; miércoles, 2 de diciembre de 14:00 a 18:00; jueves, 3 de diciembre de 09:00 a 13:00. ¿Cuál te acomoda?"
+}

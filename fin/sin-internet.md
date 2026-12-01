@@ -36,7 +36,18 @@ flowchart TD
 
 ## 1. Antes de empezar
 
-- La API tiene que estar en un host público (Vercel, Heroku, Render). Los data connectors no llegan a `localhost`.
+La API se puede publicar de dos formas:
+
+| Modo | Dónde | Cuándo conviene |
+| --- | --- | --- |
+| Solo GitHub | GitHub Pages, con respuestas en archivos JSON. Ya está publicada | Para la demo, sin otro servicio. No tiene sesión ni token, y las acciones devuelven siempre lo mismo |
+| Con servidor | Vercel, Heroku o Render, con `node server.js` | Si quieres mostrar la sesión firmada, el token y fechas calculadas en cada llamada |
+
+Para el modo solo GitHub, sigue la sección [3b](#3b-connectors-en-modo-solo-github) en vez de la 3. El resto de la guía es igual.
+
+Para el modo con servidor:
+
+- La API tiene que estar en un host público. Los data connectors no llegan a `localhost`.
 - Define estas variables de entorno en el host:
 
 | Variable | Para qué |
@@ -142,6 +153,42 @@ Fin lee la descripción para decidir cuándo usarlo. Pégalas tal cual.
 > Abre un reclamo técnico. Con `hallazgo` = `SIN_SENAL_OPTICA` o con `bloque_visita` agenda una visita; si no, queda como atención remota. `sintoma` es `sin_servicio`, `lento`, `intermitente` o `wifi_debil`. No lo uses si hay una falla masiva.
 >
 > Body: `{"bpi": "{{bpi}}", "sesion": "{{sesion}}", "sintoma": "{{sintoma}}", "hallazgo": "{{hallazgo}}", "bloque_visita": "{{bloque_visita}}", "descripcion": "{{descripcion}}"}`
+
+## 3b. Connectors en modo solo GitHub
+
+GitHub Pages solo entrega archivos, así que cada respuesta de la API es un archivo JSON. Fin la pide con GET y pone el RUT, el `bpi` o el bloque en la ruta. Una GitHub Action regenera los archivos cada día a la 01:10 de Chile, para que las visitas y los reclamos tengan las fechas del día.
+
+Base: `https://cbunstersf.github.io/gtd-demo-mockup/fin-api/soporte`
+
+| Connector | GET | Entradas |
+| --- | --- | --- |
+| Identificar cliente | `/cliente/{{rut}}/{{numero_direccion}}.json` | `rut`, `numero_direccion` |
+| Consultar fallas masivas | `/fallas/{{bpi}}.json` | `bpi` |
+| Avisar fin de falla | `/fallas/aviso/{{bpi}}/{{canal}}.json` | `bpi`, `canal` |
+| Diagnosticar servicio | `/diagnostico/{{bpi}}.json` | `bpi` |
+| Reiniciar equipo | `/reiniciar/{{bpi}}.json` | `bpi` |
+| Verificar reinicio | `/diagnostico/{{bpi}}-tras-reinicio.json` | `bpi` |
+| Optimizar Wi-Fi | `/wifi/optimizar/{{bpi}}.json` | `bpi` |
+| Consultar visitas | `/visitas/{{bpi}}.json` | `bpi` |
+| Crear reclamo técnico | `/tickets/{{bpi}}/{{bloque_visita}}.json` | `bpi`, `bloque_visita` |
+
+- Sin headers ni token. Las respuestas tienen los mismos campos que con servidor, salvo `sesion`.
+- `rut` acepta `12.345.678-5`, `12345678-5` o `123456785`. Descríbelo así para Fin: "RUT del titular tal como lo escribe el cliente, con o sin puntos".
+- `bpi` va tal como lo devuelve Identificar cliente, por ejemplo `BPI-4021187`.
+- `canal` es `whatsapp`, `sms` o `correo`.
+- `bloque_visita` es el `bloque_id` que eligió el cliente (`2026-12-02-AM`) o `remoto` si el reclamo no lleva visita.
+- Si el RUT no existe o el número no coincide, GitHub responde 404. Agrega a la descripción de Identificar cliente: "Si la consulta falla, significa que el RUT y el número no coinciden".
+- Reiniciar, Optimizar, Avisar y Crear reclamo no cambian nada: devuelven siempre la respuesta del escenario. Por eso el diagnóstico después del reinicio es un connector aparte, Verificar reinicio.
+- La falla masiva se informa en horas relativas ("en unas 2 a 3 horas"), porque el archivo vale todo el día.
+
+Cambios en el procedimiento de la sección 4:
+
+- Quita `sesion` de las entradas de todos los connectors.
+- En el paso 2, trata un error de @Identificar cliente igual que `DATOS_NO_COINCIDEN`.
+- En el paso 5, después del reinicio usa @Verificar reinicio en vez de @Diagnosticar servicio con el `reinicio_id`.
+- Al crear un reclamo sin visita, usa `bloque_visita` = `remoto`.
+
+Pruébalo en el navegador: [cliente 12.345.678-5 con número 1208](https://cbunstersf.github.io/gtd-demo-mockup/fin-api/soporte/cliente/12.345.678-5/1208.json).
 
 ## 4. Procedimiento: "Sin internet o internet lento"
 
