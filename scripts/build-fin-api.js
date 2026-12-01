@@ -48,7 +48,9 @@ function relativo(d) {
   return d;
 }
 
-/* Variantes de RUT que Fin puede mandar: 12.345.678-5, 12345678-5, 123456785 (y k minúscula) */
+/* Variantes de RUT que Fin puede mandar: 12.345.678-5, 12345678-5, 123456785 (y k minúscula).
+   En macOS el disco no distingue K de k, así que las variantes con k solo quedan bien
+   al generar en Linux (la GitHub Action). */
 function variantesRut(limpio) {
   const cuerpo = limpio.slice(0, -1), dv = limpio.slice(-1);
   const puntos = cuerpo.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
