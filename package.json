@@ -1,0 +1,12 @@
+{
+  "name": "gtd-demo-mockup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mockup de demo: sitio Gtd y API simulada de factibilidad de fibra para el agente de Fin",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,288 @@
+openapi: 3.0.3
+info:
+  title: API de factibilidad Gtd (mockup para demo)
+  version: 1.0.0
+  description: |
+    API simulada para consultar la factibilidad de fibra óptica en direcciones de la
+    Región Metropolitana. Está pensada para que un agente conversacional (Fin de Intercom)
+    responda "¿tengo fibra en mi dirección?" y deje una solicitud.
+
+    Los datos son de demostración: 5 direcciones fijas y una regla por comuna para el resto.
+    No guarda ningún dato personal (`guardado: false`).
+
+    El campo `mensaje` de cada respuesta viene redactado para que el agente lo diga tal cual.
+servers:
+  - url: https://<tu-deploy>.vercel.app
+    description: Deploy en Vercel (o cualquier host Node 18+ con `node server.js`)
+  - url: http://localhost:3000
+    description: Local
+security:
+  - {}
+  - bearer: []
+tags:
+  - name: Factibilidad
+  - name: Catálogo
+  - name: Solicitudes
+paths:
+  /api/factibilidad:
+    get:
+      tags: [Factibilidad]
+      operationId: consultarFactibilidad
+      summary: Consulta si una dirección tiene fibra Gtd
+      description: |
+        Envía comuna + calle + número, o la comuna y la dirección en texto libre
+        (`direccion`, por ejemplo "Av. Irarrázaval 3400 depto 1204").
+      parameters:
+        - $ref: '#/components/parameters/comuna'
+        - $ref: '#/components/parameters/calle'
+        - $ref: '#/components/parameters/numero'
+        - $ref: '#/components/parameters/depto'
+        - $ref: '#/components/parameters/direccion'
+      responses:
+        '200':
+          $ref: '#/components/responses/Factibilidad'
+        '422':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+    post:
+      tags: [Factibilidad]
+      operationId: consultarFactibilidadPost
+      summary: Igual que GET, con los datos en el cuerpo JSON
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsultaFactibilidad'
+            examples:
+              estructurada:
+                value: { comuna: Las Condes, calle: Av. Apoquindo, numero: 4500, depto: '802' }
+              texto_libre:
+                value: { comuna: Ñuñoa, direccion: Av. Irarrázaval 3400 depto 1204 }
+      responses:
+        '200':
+          $ref: '#/components/responses/Factibilidad'
+        '422':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+  /api/comunas:
+    get:
+      tags: [Catálogo]
+      operationId: listarComunas
+      summary: Comunas de la Región Metropolitana y su nivel de cobertura
+      responses:
+        '200':
+          description: Lista de comunas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean, example: true }
+                  region: { type: string, example: Metropolitana de Santiago }
+                  comunas:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        nombre: { type: string, example: Providencia }
+                        cobertura: { type: string, enum: [total, parcial, sin] }
+  /api/calles:
+    get:
+      tags: [Catálogo]
+      operationId: buscarCalles
+      summary: Sugerencias de calles para una comuna
+      parameters:
+        - $ref: '#/components/parameters/comuna'
+        - name: q
+          in: query
+          description: Texto parcial de la calle
+          schema: { type: string, example: lo }
+      responses:
+        '200':
+          description: Calles sugeridas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  comuna: { type: string, example: Providencia }
+                  calles:
+                    type: array
+                    items: { type: string, example: Los Leones }
+  /api/leads:
+    post:
+      tags: [Solicitudes]
+      operationId: crearSolicitud
+      summary: Deja una solicitud de contratación, visita técnica o aviso de cobertura
+      description: |
+        El tipo de solicitud sale del `estado` de la consulta:
+        `con_cobertura` → contratacion, `en_evaluacion` → visita_tecnica,
+        `sin_cobertura` → aviso_cobertura. En el mockup no se guarda nada.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Solicitud'
+      responses:
+        '200':
+          description: Solicitud recibida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SolicitudRespuesta'
+        '422':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      description: Solo se exige si el deploy define la variable de entorno `API_TOKEN`.
+  parameters:
+    comuna:
+      name: comuna
+      in: query
+      description: Comuna de la Región Metropolitana (acepta sin tildes, p. ej. "Nunoa")
+      schema: { type: string, example: Providencia }
+    calle:
+      name: calle
+      in: query
+      schema: { type: string, example: Av. Providencia }
+    numero:
+      name: numero
+      in: query
+      schema: { type: integer, example: 1208 }
+    depto:
+      name: depto
+      in: query
+      description: Departamento, block u oficina (opcional)
+      schema: { type: string, example: '802' }
+    direccion:
+      name: direccion
+      in: query
+      description: Dirección en texto libre; se usa cuando faltan calle o número
+      schema: { type: string, example: Av. Irarrázaval 3400 depto 1204 }
+  schemas:
+    ConsultaFactibilidad:
+      type: object
+      properties:
+        comuna: { type: string }
+        calle: { type: string }
+        numero: { type: integer }
+        depto: { type: string }
+        direccion: { type: string }
+    Plan:
+      type: object
+      properties:
+        id: { type: string, example: fibra-800 }
+        nombre: { type: string, example: Fibra 800 }
+        velocidad_mbps: { type: integer, example: 800 }
+        precio_mensual_clp: { type: integer, example: 19990 }
+        detalle: { type: string, example: Router Wi-Fi 6 incluido }
+    Factibilidad:
+      type: object
+      properties:
+        ok: { type: boolean, example: true }
+        consulta_id: { type: string, example: FAC-GKOV2V }
+        estado:
+          type: string
+          enum: [con_cobertura, en_evaluacion, sin_cobertura]
+          description: |
+            con_cobertura: se puede contratar.
+            en_evaluacion: hay red en la calle; el edificio necesita visita técnica.
+            sin_cobertura: no hay fibra en esa dirección.
+        factible:
+          type: boolean
+          nullable: true
+          description: true, false, o null cuando está en evaluación
+        direccion:
+          type: object
+          properties:
+            region: { type: string }
+            comuna: { type: string }
+            calle: { type: string }
+            numero: { type: integer }
+            depto: { type: string, nullable: true }
+            texto: { type: string, example: 'Av. Apoquindo 4500, depto 802, Las Condes' }
+        tecnologia: { type: string, nullable: true, example: Fibra óptica FTTH }
+        velocidad_maxima_mbps: { type: integer, example: 2000 }
+        planes:
+          type: array
+          items: { $ref: '#/components/schemas/Plan' }
+        instalacion:
+          type: object
+          nullable: true
+          properties:
+            costo_clp: { type: integer, example: 0 }
+            visita_tecnica: { type: boolean }
+            primera_fecha: { type: string, format: date }
+            primera_fecha_texto: { type: string, example: viernes 4 de diciembre }
+        siguiente_paso:
+          type: string
+          enum: [contratar, visita_tecnica, aviso_cobertura]
+        motivo:
+          type: string
+          enum: [comuna, sector]
+          description: Solo en sin_cobertura. comuna = Gtd no opera ahí; sector = la comuna tiene cobertura parcial.
+        mensaje:
+          type: string
+          description: Texto listo para que el agente lo diga al cliente
+    Solicitud:
+      type: object
+      required: [rut, nombre, telefono, email]
+      properties:
+        rut: { type: string, example: 12.345.678-5, description: Se valida el dígito verificador }
+        nombre: { type: string, example: Ana Demo }
+        telefono: { type: string, example: +56 9 1234 5678 }
+        email: { type: string, format: email, example: ana@example.com }
+        estado:
+          type: string
+          enum: [con_cobertura, en_evaluacion, sin_cobertura]
+        consulta_id: { type: string, example: FAC-GKOV2V }
+        plan: { type: string, example: Fibra 800, description: Nombre del plan elegido }
+    SolicitudRespuesta:
+      type: object
+      properties:
+        ok: { type: boolean, example: true }
+        solicitud_id: { type: string, example: GTD-QCQ66R }
+        tipo: { type: string, enum: [contratacion, visita_tecnica, aviso_cobertura] }
+        consulta_id: { type: string, nullable: true }
+        guardado: { type: boolean, example: false }
+        mensaje: { type: string }
+    Error:
+      type: object
+      properties:
+        ok: { type: boolean, example: false }
+        error:
+          type: object
+          properties:
+            codigo:
+              type: string
+              enum: [DATOS_INCOMPLETOS, COMUNA_NO_RECONOCIDA, DATOS_INVALIDOS, NO_AUTORIZADO, METODO_NO_PERMITIDO, ERROR_INTERNO]
+            campos:
+              type: array
+              items: { type: string }
+              example: [calle, numero]
+            mensaje:
+              type: string
+              description: Qué falta o qué corregir, en lenguaje del cliente
+  responses:
+    Factibilidad:
+      description: Resultado de la consulta (los tres estados responden 200)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Factibilidad'
+    Error:
+      description: Datos incompletos, inválidos o falta el token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
