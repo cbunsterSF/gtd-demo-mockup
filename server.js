@@ -17,7 +17,15 @@ const API = {
   '/api/factibilidad': require('./api/factibilidad'),
   '/api/leads': require('./api/leads'),
   '/api/verificacion/enviar': require('./api/verificacion/enviar'),
-  '/api/verificacion/validar': require('./api/verificacion/validar')
+  '/api/verificacion/validar': require('./api/verificacion/validar'),
+  '/api/soporte/cliente': require('./api/soporte/cliente'),
+  '/api/soporte/fallas': require('./api/soporte/fallas/index'),
+  '/api/soporte/fallas/aviso': require('./api/soporte/fallas/aviso'),
+  '/api/soporte/diagnostico': require('./api/soporte/diagnostico'),
+  '/api/soporte/reiniciar': require('./api/soporte/reiniciar'),
+  '/api/soporte/wifi/optimizar': require('./api/soporte/wifi/optimizar'),
+  '/api/soporte/visitas': require('./api/soporte/visitas'),
+  '/api/soporte/tickets': require('./api/soporte/tickets')
 };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.yaml': 'text/yaml; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.md': 'text/markdown; charset=utf-8' };
 const PUBLIC = new Set(['/index.html', '/factibilidad.html', '/openapi.yaml', '/README.md']);

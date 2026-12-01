@@ -15,6 +15,12 @@ info:
     También incluye la verificación de correo con un código de 6 dígitos
     (`/api/verificacion/enviar` y `/api/verificacion/validar`). Por defecto corre en modo
     simulado: no envía correos y devuelve `codigo_demo`.
+
+    Soporte técnico "Sin internet o internet lento" (`/api/soporte/*`): identifica al
+    cliente con RUT + número de la dirección, revisa fallas masivas, diagnostica la ONT,
+    el router y el Wi-Fi, reinicia equipos, optimiza el Wi-Fi, agenda visitas y abre
+    reclamos. Los clientes son ficticios (ver `fin/sin-internet.md`). Las acciones sobre un
+    servicio exigen el `bpi` y la `sesion` que entrega `/api/soporte/cliente`.
 servers:
   - url: https://<tu-deploy>.vercel.app
     description: Deploy en Vercel (o cualquier host Node 18+ con `node server.js`)
@@ -28,6 +34,7 @@ tags:
   - name: Catálogo
   - name: Solicitudes
   - name: Verificación
+  - name: Soporte técnico
 paths:
   /api/factibilidad:
     get:
@@ -212,6 +219,219 @@ paths:
           $ref: '#/components/responses/Error'
         '429':
           $ref: '#/components/responses/Error'
+  /api/soporte/cliente:
+    post:
+      tags: [Soporte técnico]
+      operationId: identificarCliente
+      summary: Identifica al cliente con RUT y número de la dirección
+      description: |
+        Devuelve el nombre, los servicios (`bpi`, plan, dirección, estado) y una `sesion`
+        que vale 1 a 2 horas. Si el RUT no es cliente o el número no coincide responde el mismo
+        error `DATOS_NO_COINCIDEN`, para no revelar quién es cliente.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IdentificacionCliente'
+            examples:
+              demo:
+                value: { rut: '12.345.678-5', numero_direccion: '1208' }
+      responses:
+        '200':
+          description: Cliente identificado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClienteIdentificado'
+        '422':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+  /api/soporte/fallas:
+    get:
+      tags: [Soporte técnico]
+      operationId: consultarFallasMasivas
+      summary: Consulta fallas masivas activas
+      description: |
+        Por comuna o por servicio. Si hay falla, `falla_masiva` es true y `falla` trae el sector,
+        la hora de inicio y la hora estimada de solución.
+      parameters:
+        - $ref: '#/components/parameters/comuna'
+        - name: bpi
+          in: query
+          description: Identificador del servicio; si viene, se usa su comuna
+          schema: { type: string, example: BPI-4033502 }
+      responses:
+        '200':
+          description: Resultado de la consulta
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FallasMasivas'
+        '422':
+          $ref: '#/components/responses/Error'
+  /api/soporte/fallas/aviso:
+    post:
+      tags: [Soporte técnico]
+      operationId: avisarFinFalla
+      summary: Avisa al cliente cuando se resuelva la falla masiva
+      description: |
+        No guarda nada (`guardado: false`).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServicioAccionAviso'
+            examples:
+              demo:
+                value: { bpi: BPI-4033502, sesion: '<sesion>', falla_id: FM-25118, canal: whatsapp }
+      responses:
+        '200':
+          description: Aviso registrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accion'
+        '422':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+  /api/soporte/diagnostico:
+    post:
+      tags: [Soporte técnico]
+      operationId: diagnosticarServicio
+      summary: Diagnostica la ONT, el router, el Wi-Fi y la velocidad
+      description: |
+        `hallazgo` dice qué encontró y `accion_sugerida` qué hacer. Después de un reinicio,
+        envía el `reinicio_id` para confirmar si se resolvió.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServicioDiagnostico'
+            examples:
+              demo:
+                value: { bpi: BPI-4021187, sesion: '<sesion>' }
+      responses:
+        '200':
+          description: Diagnóstico
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Diagnostico'
+        '422':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+  /api/soporte/reiniciar:
+    post:
+      tags: [Soporte técnico]
+      operationId: reiniciarEquipo
+      summary: Reinicia a distancia el router, la ONT o ambos
+      description: |
+        Responde `FALLA_MASIVA_ACTIVA` o `SERVICIO_SUSPENDIDO` cuando reiniciar no ayuda.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServicioReinicio'
+            examples:
+              demo:
+                value: { bpi: BPI-4021187, sesion: '<sesion>', equipo: router }
+      responses:
+        '200':
+          description: Reinicio enviado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accion'
+        '422':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+  /api/soporte/wifi/optimizar:
+    post:
+      tags: [Soporte técnico]
+      operationId: optimizarWifi
+      summary: Optimiza el Wi-Fi (canales y band steering)
+      description: |
+        Devuelve la lista de `cambios` y recomendaciones para el cliente.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ServicioSesion'
+            examples:
+              demo:
+                value: { bpi: BPI-4052266, sesion: '<sesion>' }
+      responses:
+        '200':
+          description: Wi-Fi optimizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accion'
+        '422':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+  /api/soporte/visitas:
+    get:
+      tags: [Soporte técnico]
+      operationId: consultarVisitas
+      summary: Bloques disponibles para visita técnica
+      description: |
+        Los próximos 6 bloques: lunes a viernes de 09:00 a 13:00 y de 14:00 a 18:00, sábado
+        de 09:00 a 13:00.
+      parameters:
+        - $ref: '#/components/parameters/comuna'
+        - name: bpi
+          in: query
+          description: Identificador del servicio; si viene, se usa su comuna
+          schema: { type: string, example: BPI-4047719 }
+      responses:
+        '200':
+          description: Bloques disponibles
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Visitas'
+        '422':
+          $ref: '#/components/responses/Error'
+  /api/soporte/tickets:
+    post:
+      tags: [Soporte técnico]
+      operationId: crearReclamoTecnico
+      summary: Abre un reclamo técnico, con visita o remoto
+      description: |
+        Con `hallazgo: SIN_SENAL_OPTICA` o con `bloque_visita` agenda una visita; si no,
+        queda como atención remota con plazo de 4 horas. No guarda nada (`guardado: false`).
+        Responde `FALLA_MASIVA_ACTIVA` si el servicio está dentro de una falla masiva.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReclamoTecnico'
+            examples:
+              demo:
+                value: { bpi: BPI-4047719, sesion: '<sesion>', sintoma: sin_servicio, hallazgo: SIN_SENAL_OPTICA, bloque_visita: 2026-12-02-AM }
+      responses:
+        '200':
+          description: Reclamo creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accion'
+        '422':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
 components:
   securitySchemes:
     bearer:
@@ -369,6 +589,132 @@ components:
         destino_enmascarado: { type: string, example: 'a**@example.com' }
         verificado_en: { type: string, format: date-time }
         mensaje: { type: string, example: 'Listo, verificamos tu correo.' }
+    IdentificacionCliente:
+      type: object
+      required: [rut, numero_direccion]
+      properties:
+        rut: { type: string, example: '12.345.678-5' }
+        numero_direccion: { type: string, description: Número de la calle donde está el servicio, example: '1208' }
+    ServicioSesion:
+      type: object
+      required: [bpi, sesion]
+      properties:
+        bpi: { type: string, example: BPI-4021187 }
+        sesion: { type: string, description: La entrega /api/soporte/cliente }
+    ServicioDiagnostico:
+      allOf:
+        - $ref: '#/components/schemas/ServicioSesion'
+        - type: object
+          properties:
+            reinicio_id: { type: string, description: El que devolvió /api/soporte/reiniciar, example: RB-1187-TPDY0G }
+    ServicioReinicio:
+      allOf:
+        - $ref: '#/components/schemas/ServicioSesion'
+        - type: object
+          properties:
+            equipo: { type: string, enum: [router, ont, ambos], default: router }
+    ServicioAccionAviso:
+      allOf:
+        - $ref: '#/components/schemas/ServicioSesion'
+        - type: object
+          properties:
+            falla_id: { type: string, example: FM-25118 }
+            canal: { type: string, enum: [whatsapp, sms, correo], default: whatsapp }
+    ReclamoTecnico:
+      allOf:
+        - $ref: '#/components/schemas/ServicioSesion'
+        - type: object
+          required: [sintoma]
+          properties:
+            sintoma: { type: string, enum: [sin_servicio, lento, intermitente, wifi_debil] }
+            hallazgo: { $ref: '#/components/schemas/Hallazgo' }
+            bloque_visita: { type: string, example: 2026-12-02-AM }
+            descripcion: { type: string }
+    Hallazgo:
+      type: string
+      enum: [ROUTER_SIN_RESPUESTA, SIN_SENAL_OPTICA, FALLA_MASIVA, WIFI_CONGESTIONADO, VELOCIDAD_BAJA_RED, SERVICIO_SUSPENDIDO, SIN_PROBLEMAS]
+    ClienteIdentificado:
+      type: object
+      properties:
+        ok: { type: boolean }
+        cliente_verificado: { type: boolean }
+        nombre: { type: string, example: Ana }
+        sesion: { type: string }
+        sesion_expira_en_minutos: { type: integer, example: 60 }
+        cantidad_servicios: { type: integer }
+        servicios:
+          type: array
+          items:
+            type: object
+            properties:
+              bpi: { type: string }
+              plan: { type: string }
+              velocidad_contratada_mbps: { type: integer }
+              direccion: { type: string }
+              comuna: { type: string }
+              estado_servicio: { type: string, enum: [activo, suspendido_por_deuda] }
+              deuda_clp: { type: integer }
+        mensaje: { type: string }
+    FallasMasivas:
+      type: object
+      properties:
+        ok: { type: boolean }
+        falla_masiva: { type: boolean }
+        comuna: { type: string }
+        falla:
+          type: object
+          properties:
+            id: { type: string, example: FM-25118 }
+            sector: { type: string }
+            tipo: { type: string }
+            servicios_afectados: { type: array, items: { type: string } }
+            inicio_hora: { type: string, example: '16:45' }
+            solucion_estimada_hora: { type: string, example: '20:40' }
+        mensaje: { type: string }
+    Diagnostico:
+      type: object
+      properties:
+        ok: { type: boolean }
+        bpi: { type: string }
+        hallazgo: { $ref: '#/components/schemas/Hallazgo' }
+        accion_sugerida:
+          type: string
+          enum: [reinicio_remoto, visita_tecnica, informar_falla_masiva, optimizar_wifi, ticket_remoto, regularizar_pago, confirmar_con_cliente]
+        ont: { type: object, description: 'estado (en_linea, sin_senal), luz_los, potencia_dbm' }
+        router: { type: object, description: 'estado, internet, uptime' }
+        wifi: { type: object, description: Dispositivos, canal y ocupación por banda }
+        velocidad: { type: object, description: 'medida_en_puerto_mbps, porcentaje_del_plan' }
+        falla_id: { type: string }
+        link_pago: { type: string }
+        mensaje: { type: string }
+    Visitas:
+      type: object
+      properties:
+        ok: { type: boolean }
+        comuna: { type: string }
+        bloques:
+          type: array
+          items:
+            type: object
+            properties:
+              bloque_id: { type: string, example: 2026-12-02-AM }
+              dia: { type: string, example: 'miércoles, 2 de diciembre' }
+              horario: { type: string, example: '09:00 a 13:00' }
+        mensaje: { type: string }
+    Accion:
+      type: object
+      description: Respuesta de reiniciar, optimizar Wi-Fi, aviso de falla o reclamo
+      properties:
+        ok: { type: boolean }
+        reinicio_id: { type: string }
+        tiempo_estimado_segundos: { type: integer }
+        cambios: { type: array, items: { type: object } }
+        ticket: { type: string, example: TK-1467805 }
+        atencion: { type: string, enum: [remota, visita_tecnica] }
+        sla_horas: { type: integer }
+        visita: { type: object }
+        guardado: { type: boolean, example: false }
+        mensaje: { type: string }
     Error:
       type: object
       properties:
@@ -380,7 +726,9 @@ components:
               type: string
               enum: [DATOS_INCOMPLETOS, COMUNA_NO_RECONOCIDA, DATOS_INVALIDOS, NO_AUTORIZADO, METODO_NO_PERMITIDO, ERROR_INTERNO,
                      CORREO_INVALIDO, DOMINIO_NO_PERMITIDO, DEMASIADOS_ENVIOS, ENVIO_FALLIDO, CONFIGURACION_INCOMPLETA,
-                     CODIGO_INCORRECTO, CODIGO_EXPIRADO, CODIGO_YA_USADO, DEMASIADOS_INTENTOS]
+                     CODIGO_INCORRECTO, CODIGO_EXPIRADO, CODIGO_YA_USADO, DEMASIADOS_INTENTOS,
+                     RUT_INVALIDO, DATOS_NO_COINCIDEN, SESION_INVALIDA, SERVICIO_NO_ENCONTRADO, SERVICIO_SUSPENDIDO,
+                     FALLA_MASIVA_ACTIVA, FALLA_NO_ENCONTRADA, FALTA_BLOQUE_VISITA, BLOQUE_NO_DISPONIBLE]
             intentos_restantes: { type: integer, description: Solo en CODIGO_INCORRECTO y CODIGO_EXPIRADO }
             reintentar_en_segundos: { type: integer, description: Solo en DEMASIADOS_ENVIOS }
             campos:

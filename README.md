@@ -40,6 +40,14 @@ El contrato completo está en [`openapi.yaml`](openapi.yaml).
 | POST | `/api/leads` | Solicitud de contratación, visita técnica o aviso de cobertura (no se guarda) |
 | POST | `/api/verificacion/enviar` | Envía un código de 6 dígitos al correo del cliente |
 | POST | `/api/verificacion/validar` | Valida el código que el cliente escribe |
+| POST | `/api/soporte/cliente` | Identifica al cliente con RUT y número de la dirección |
+| GET | `/api/soporte/fallas` | Fallas masivas activas por comuna o servicio |
+| POST | `/api/soporte/fallas/aviso` | Aviso al cliente cuando se resuelva la falla |
+| POST | `/api/soporte/diagnostico` | Estado de la ONT, el router, el Wi-Fi y la velocidad |
+| POST | `/api/soporte/reiniciar` | Reinicio remoto del router o la ONT |
+| POST | `/api/soporte/wifi/optimizar` | Cambia canales y activa band steering |
+| GET | `/api/soporte/visitas` | Bloques para visita técnica |
+| POST | `/api/soporte/tickets` | Reclamo técnico, remoto o con visita (no se guarda) |
 
 `/api/factibilidad` responde 200 con `estado` = `con_cobertura`, `en_evaluacion` o `sin_cobertura`, y 422 si faltan datos. Cada respuesta trae `mensaje`, un texto listo para que el agente lo diga.
 
@@ -68,6 +76,32 @@ curl -X POST http://localhost:3000/api/verificacion/validar \
 - Límites: 3 envíos por correo y 10 por IP cada 10 minutos, y 5 códigos incorrectos por correo. Pasado el límite responde 429.
 - No usa base de datos: el código se calcula con HMAC a partir del correo, el motivo y la hora. Los límites viven en memoria, así que en un deploy con varias instancias (Vercel) son aproximados. Para producción, guárdalos en Redis o en una base de datos.
 - Las respuestas muestran el correo enmascarado (`a**@example.com`) y el servidor no escribe correos en los logs.
+
+## API de soporte técnico: "Sin internet o internet lento"
+
+Simula los sistemas que Fin necesita para resolver una falla de internet hogar sin un ejecutivo: identificar al cliente, descartar una falla masiva, diagnosticar el equipo a distancia y reiniciarlo, optimizar el Wi-Fi, agendar una visita o abrir un reclamo.
+
+La configuración completa para Intercom está en [`fin/sin-internet.md`](fin/sin-internet.md): atributos, Fin Attributes, los 8 data connectors, el procedimiento, la skill de Wi-Fi, las reglas de escalamiento, las simulaciones y un guion de demo.
+
+| RUT | Número | Escenario |
+| --- | --- | --- |
+| 12.345.678-5 | 1208 | Router sin respuesta; se resuelve con reinicio remoto |
+| 15.678.234-3 | 1850 | Falla masiva en Ñuñoa |
+| 18.234.567-9 | 4500 | Sin señal de fibra; necesita visita técnica |
+| 16.543.210-K | 3520 | Wi-Fi congestionado |
+| 16.543.210-K | 6200 | Velocidad baja por un perfil mal configurado; reclamo remoto |
+| 13.579.246-2 | 1300 | Servicio suspendido por deuda |
+
+```bash
+curl -X POST http://localhost:3000/api/soporte/cliente \
+  -H 'Content-Type: application/json' \
+  -d '{"rut":"12.345.678-5","numero_direccion":"1208"}'
+```
+
+- La respuesta trae `sesion`. Los endpoints que leen o cambian un servicio exigen `bpi` y esa `sesion`, que vale entre 1 y 2 horas. Así Fin no puede actuar sobre un servicio sin haber identificado antes al cliente.
+- Si el RUT no es cliente o el número no coincide, responde lo mismo (`DATOS_NO_COINCIDEN`), para no revelar quién es cliente.
+- El diagnóstico devuelve `hallazgo` (qué encontró) y `accion_sugerida` (qué hacer). Después de un reinicio, envía el `reinicio_id` al diagnóstico para confirmar que se resolvió.
+- La sesión se firma con `SOPORTE_SECRET` (o `VERIFICACION_SECRET`). Defínela en el host.
 
 ### En la portada
 
