@@ -1332,7 +1332,7 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
   window.openSupportAgent = ({ rut = '' } = {}) => {
     agentRut = rut; setDrawer(false); closeMega();
     if (finOn()) { window.Intercom('showNewMessage', AGENT_MSG); return; }
-    greeted = true; setChat(true);
+    greeted = true; setChat(true); setStep(null); agentMail = '';
     ask(AGENT_MSG);
   };
   document.addEventListener('click', e => { const t = e.target.closest('[data-chat]'); if (t) { e.preventDefault(); setDrawer(false); closeMega(); if (finOn()) window.Intercom('show'); else setChat(true); } });
