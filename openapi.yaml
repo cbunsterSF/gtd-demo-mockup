@@ -11,6 +11,10 @@ info:
     No guarda ningún dato personal (`guardado: false`).
 
     El campo `mensaje` de cada respuesta viene redactado para que el agente lo diga tal cual.
+
+    También incluye la verificación de correo con un código de 6 dígitos
+    (`/api/verificacion/enviar` y `/api/verificacion/validar`). Por defecto corre en modo
+    simulado: no envía correos y devuelve `codigo_demo`.
 servers:
   - url: https://<tu-deploy>.vercel.app
     description: Deploy en Vercel (o cualquier host Node 18+ con `node server.js`)
@@ -23,6 +27,7 @@ tags:
   - name: Factibilidad
   - name: Catálogo
   - name: Solicitudes
+  - name: Verificación
 paths:
   /api/factibilidad:
     get:
@@ -138,6 +143,74 @@ paths:
         '422':
           $ref: '#/components/responses/Error'
         '401':
+          $ref: '#/components/responses/Error'
+  /api/verificacion/enviar:
+    post:
+      tags: [Verificación]
+      operationId: enviarCodigoVerificacion
+      summary: Envía un código de 6 dígitos al correo del cliente
+      description: |
+        El código vence entre 5 y 10 minutos después de pedirlo. Límite: 3 envíos por correo
+        y 10 por IP cada 10 minutos.
+
+        Con `EMAIL_PROVIDER=simulado` (por defecto) no se envía nada y la respuesta trae
+        `codigo_demo`. Con `resend` o `sendgrid` la API exige `API_TOKEN`,
+        `VERIFICACION_SECRET` y `EMAIL_FROM`; si falta alguna responde 503.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerificacionEnvio'
+            examples:
+              recuperar_clave:
+                value: { email: ana@example.com, motivo: recuperar_clave, nombre: Ana }
+      responses:
+        '200':
+          description: Código enviado (o generado, en modo simulado)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificacionEnviada'
+        '422':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '429':
+          $ref: '#/components/responses/Error'
+        '502':
+          $ref: '#/components/responses/Error'
+        '503':
+          $ref: '#/components/responses/Error'
+  /api/verificacion/validar:
+    post:
+      tags: [Verificación]
+      operationId: validarCodigoVerificacion
+      summary: Valida el código que el cliente recibió en su correo
+      description: |
+        Usa el mismo `email` y `motivo` con que se pidió el código. Cada código sirve una vez.
+        Tras 5 códigos incorrectos para un correo, responde 429 durante 10 minutos.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerificacionValidacion'
+            examples:
+              recuperar_clave:
+                value: { email: ana@example.com, codigo: '482913', motivo: recuperar_clave }
+      responses:
+        '200':
+          description: Correo verificado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerificacionValidada'
+        '422':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '429':
           $ref: '#/components/responses/Error'
 components:
   securitySchemes:
@@ -256,6 +329,46 @@ components:
         consulta_id: { type: string, nullable: true }
         guardado: { type: boolean, example: false }
         mensaje: { type: string }
+    Motivo:
+      type: string
+      enum: [verificar_correo, recuperar_clave, contratacion]
+      default: verificar_correo
+      description: Cambia el texto del correo. Valida con el mismo motivo con que pediste el código.
+    VerificacionEnvio:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string, format: email, example: ana@example.com }
+        motivo: { $ref: '#/components/schemas/Motivo' }
+        nombre: { type: string, maxLength: 60, example: Ana, description: 'Opcional, para el saludo del correo' }
+    VerificacionEnviada:
+      type: object
+      properties:
+        ok: { type: boolean, example: true }
+        enviado: { type: boolean, description: false en modo simulado }
+        modo: { type: string, enum: [simulado, resend, sendgrid] }
+        motivo: { $ref: '#/components/schemas/Motivo' }
+        destino_enmascarado: { type: string, example: 'a**@example.com' }
+        expira_en_segundos: { type: integer, example: 540 }
+        codigo_demo: { type: string, example: '482913', description: Solo en modo simulado }
+        asunto: { type: string, description: Solo en modo simulado }
+        mensaje: { type: string, example: 'Te enviamos un código de 6 dígitos a a**@example.com. Vence en 9 minutos. ¿Me lo puedes escribir?' }
+    VerificacionValidacion:
+      type: object
+      required: [email, codigo]
+      properties:
+        email: { type: string, format: email, example: ana@example.com }
+        codigo: { type: string, pattern: '^[0-9]{6}$', example: '482913' }
+        motivo: { $ref: '#/components/schemas/Motivo' }
+    VerificacionValidada:
+      type: object
+      properties:
+        ok: { type: boolean, example: true }
+        verificado: { type: boolean, example: true }
+        motivo: { $ref: '#/components/schemas/Motivo' }
+        destino_enmascarado: { type: string, example: 'a**@example.com' }
+        verificado_en: { type: string, format: date-time }
+        mensaje: { type: string, example: 'Listo, verificamos tu correo.' }
     Error:
       type: object
       properties:
@@ -265,7 +378,11 @@ components:
           properties:
             codigo:
               type: string
-              enum: [DATOS_INCOMPLETOS, COMUNA_NO_RECONOCIDA, DATOS_INVALIDOS, NO_AUTORIZADO, METODO_NO_PERMITIDO, ERROR_INTERNO]
+              enum: [DATOS_INCOMPLETOS, COMUNA_NO_RECONOCIDA, DATOS_INVALIDOS, NO_AUTORIZADO, METODO_NO_PERMITIDO, ERROR_INTERNO,
+                     CORREO_INVALIDO, DOMINIO_NO_PERMITIDO, DEMASIADOS_ENVIOS, ENVIO_FALLIDO, CONFIGURACION_INCOMPLETA,
+                     CODIGO_INCORRECTO, CODIGO_EXPIRADO, CODIGO_YA_USADO, DEMASIADOS_INTENTOS]
+            intentos_restantes: { type: integer, description: Solo en CODIGO_INCORRECTO y CODIGO_EXPIRADO }
+            reintentar_en_segundos: { type: integer, description: Solo en DEMASIADOS_ENVIOS }
             campos:
               type: array
               items: { type: string }
@@ -281,7 +398,7 @@ components:
           schema:
             $ref: '#/components/schemas/Factibilidad'
     Error:
-      description: Datos incompletos, inválidos o falta el token
+      description: Datos incompletos o inválidos, falta el token, límite alcanzado o falta configuración
       content:
         application/json:
           schema:

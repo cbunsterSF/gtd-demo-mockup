@@ -38,8 +38,55 @@ El contrato completo está en [`openapi.yaml`](openapi.yaml).
 | GET | `/api/comunas` | Comunas de la RM y su nivel de cobertura |
 | GET | `/api/calles?comuna=&q=` | Sugerencias de calles |
 | POST | `/api/leads` | Solicitud de contratación, visita técnica o aviso de cobertura (no se guarda) |
+| POST | `/api/verificacion/enviar` | Envía un código de 6 dígitos al correo del cliente |
+| POST | `/api/verificacion/validar` | Valida el código que el cliente escribe |
 
 `/api/factibilidad` responde 200 con `estado` = `con_cobertura`, `en_evaluacion` o `sin_cobertura`, y 422 si faltan datos. Cada respuesta trae `mensaje`, un texto listo para que el agente lo diga.
+
+## API de verificación de correo
+
+Sirve para que Fin confirme que el cliente es dueño del correo, por ejemplo antes de ayudarlo a recuperar la clave.
+
+1. Fin llama a `/api/verificacion/enviar` con el correo.
+2. El cliente recibe un código de 6 dígitos y se lo escribe a Fin.
+3. Fin llama a `/api/verificacion/validar` con el mismo correo y el código. Si responde `verificado: true`, sigue con el trámite.
+
+```bash
+curl -X POST http://localhost:3000/api/verificacion/enviar \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"ana@example.com","motivo":"recuperar_clave"}'
+```
+
+```bash
+curl -X POST http://localhost:3000/api/verificacion/validar \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"ana@example.com","motivo":"recuperar_clave","codigo":"482913"}'
+```
+
+- `motivo` cambia el texto del correo: `verificar_correo` (por defecto), `recuperar_clave` o `contratacion`. Valida con el mismo motivo con que pediste el código.
+- El código vence entre 5 y 10 minutos después de pedirlo y sirve una sola vez.
+- Límites: 3 envíos por correo y 10 por IP cada 10 minutos, y 5 códigos incorrectos por correo. Pasado el límite responde 429.
+- No usa base de datos: el código se calcula con HMAC a partir del correo, el motivo y la hora. Los límites viven en memoria, así que en un deploy con varias instancias (Vercel) son aproximados. Para producción, guárdalos en Redis o en una base de datos.
+- Las respuestas muestran el correo enmascarado (`a**@example.com`) y el servidor no escribe correos en los logs.
+
+### Modo simulado y envío real
+
+Por defecto la API corre en modo simulado: no envía nada y la respuesta trae `codigo_demo`, útil para la demo sin bandeja de entrada.
+
+Para enviar correos reales, define estas variables en el host. Copia [`.env.example`](.env.example) como guía y nunca subas las claves al repositorio.
+
+| Variable | Valor |
+| --- | --- |
+| `EMAIL_PROVIDER` | `resend` o `sendgrid` |
+| `RESEND_API_KEY` o `SENDGRID_API_KEY` | La clave del proveedor |
+| `EMAIL_FROM` | Remitente verificado en el proveedor, por ejemplo `Demo Gtd <demo@tu-dominio.cl>` |
+| `VERIFICACION_SECRET` | Texto aleatorio largo para firmar los códigos (`openssl rand -hex 32`) |
+| `API_TOKEN` | Token que Fin manda en `Authorization: Bearer <token>` |
+| `CORREO_DOMINIOS_PERMITIDOS` | Opcional: limita los destinos, por ejemplo `example.com,tu-dominio.cl` |
+
+Con un proveedor real, la API se niega a enviar (503 `CONFIGURACION_INCOMPLETA`) si falta `API_TOKEN`, `VERIFICACION_SECRET` o `EMAIL_FROM`. Así no queda abierta para que cualquiera mande correos desde tu cuenta.
+
+El correo lleva el aviso "Este correo viene de una demo. No es un mensaje oficial de Gtd". Envía solo a correos de prueba o del equipo, y usa un dominio propio como remitente, no uno de Gtd.
 
 ### Correr en local
 
@@ -81,9 +128,12 @@ Si la API no responde en 4 segundos, la página usa la lógica local y lo indica
    - Si definiste `API_TOKEN`, agrega el header `Authorization: Bearer <token>`.
    - Instrucción para Fin: responder con `mensaje`; usar `estado`, `factible` y `planes` para decidir el siguiente paso.
 2. Crea un segundo connector, POST `/api/leads`, con `rut`, `nombre`, `telefono`, `email`, `estado`, `consulta_id` y `plan`, para dejar la solicitud.
-3. Las dos páginas ya cargan el Messenger de Intercom (app `jbvl0ps9`). Cuando arranca, los botones de ayuda abren Fin con la pregunta escrita (`showNewMessage`) y se ocultan los lanzadores simulados. Si Fin no carga, o con `?agente=simulado` en la URL, queda el chat simulado de respaldo.
-4. Para que un visitante anónimo pueda escribirle a Fin, el workspace de Intercom debe permitir que los visitantes inicien conversaciones; hoy responde `inbound_conversations_disabled: true`.
+3. Para verificar el correo, crea dos connectors más:
+   - POST `/api/verificacion/enviar` con `email` y `motivo`. Instrucción para Fin: decir `mensaje` y pedir el código.
+   - POST `/api/verificacion/validar` con `email`, `motivo` y `codigo`. Si `verificado` es true, continuar; si no, decir `error.mensaje`. Con `DEMASIADOS_INTENTOS` o `CODIGO_EXPIRADO`, ofrecer enviar un código nuevo.
+4. Las dos páginas ya cargan el Messenger de Intercom (app `jbvl0ps9`). Cuando arranca, los botones de ayuda abren Fin con la pregunta escrita (`showNewMessage`) y se ocultan los lanzadores simulados. Si Fin no carga, o con `?agente=simulado` en la URL, queda el chat simulado de respaldo.
+5. Para que un visitante anónimo pueda escribirle a Fin, el workspace de Intercom debe permitir que los visitantes inicien conversaciones; hoy responde `inbound_conversations_disabled: true`.
 
 ## Datos personales
 
-La demo no guarda nada: `/api/leads` valida y responde con `guardado: false`. Usa solo datos de prueba, por ejemplo RUT `12.345.678-5` y `ana@example.com`.
+La demo no guarda nada: `/api/leads` valida y responde con `guardado: false`, y la verificación de correo no almacena el correo ni el código. Usa solo datos de prueba, por ejemplo RUT `12.345.678-5` y `ana@example.com`.

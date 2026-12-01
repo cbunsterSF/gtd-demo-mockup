@@ -15,7 +15,9 @@ const API = {
   '/api/comunas': require('./api/comunas'),
   '/api/calles': require('./api/calles'),
   '/api/factibilidad': require('./api/factibilidad'),
-  '/api/leads': require('./api/leads')
+  '/api/leads': require('./api/leads'),
+  '/api/verificacion/enviar': require('./api/verificacion/enviar'),
+  '/api/verificacion/validar': require('./api/verificacion/validar')
 };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.yaml': 'text/yaml; charset=utf-8', '.json': 'application/json', '.js': 'text/javascript', '.md': 'text/markdown; charset=utf-8' };
 const PUBLIC = new Set(['/index.html', '/factibilidad.html', '/openapi.yaml', '/README.md']);
