@@ -1,0 +1,33 @@
+# Regenera cada día los JSON de fin-api/soporte (visitas y reclamos con las fechas del día)
+# y los sube a main para que GitHub Pages los sirva.
+name: API JSON para Fin
+on:
+  schedule:
+    - cron: '10 4 * * *' # 01:10 en Chile en verano, 00:10 en invierno
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [lib/soporte.js, lib/feasibility.js, scripts/build-fin-api.js]
+permissions:
+  contents: write
+concurrency:
+  group: fin-api
+  cancel-in-progress: false
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/build-fin-api.js
+        env:
+          TZ: America/Santiago
+      - name: Subir cambios
+        run: |
+          git add fin-api
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "fin-api: regenera JSON del $(TZ=America/Santiago date +%F)"
+          git push
