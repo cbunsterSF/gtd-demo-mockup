@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "ticket": "TK-1784736",
+  "tipo": "reclamo_tecnico",
+  "atencion": "visita_tecnica",
+  "bpi": "BPI-4021187",
+  "sintoma": "sin_servicio",
+  "hallazgo": "ROUTER_SIN_RESPUESTA",
+  "visita": {
+    "visita_id": "VT-5562118",
+    "fecha": "2026-12-09",
+    "dia": "miércoles, 9 de diciembre",
+    "horario": "09:00 a 13:00",
+    "direccion": "Av. Providencia 1208, depto 501, Providencia"
+  },
+  "guardado": false,
+  "mensaje": "Listo. Abrí el reclamo técnico TK-1784736 y agendé la visita para el miércoles, 9 de diciembre entre 09:00 y 13:00 en Av. Providencia 1208, depto 501, Providencia. El técnico llega identificado con credencial Gtd y te avisaremos por SMS cuando vaya en camino. Debe haber un adulto en el domicilio."
+}

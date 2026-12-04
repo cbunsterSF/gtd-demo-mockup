@@ -1,18 +1,18 @@
 {
   "ok": true,
-  "ticket": "TK-4072608",
+  "ticket": "TK-9236794",
   "tipo": "reclamo_tecnico",
   "atencion": "visita_tecnica",
   "bpi": "BPI-4047719",
   "sintoma": "sin_servicio",
   "hallazgo": "SIN_SENAL_OPTICA",
   "visita": {
-    "visita_id": "VT-5421700",
+    "visita_id": "VT-3012486",
     "fecha": "2026-12-05",
     "dia": "sábado, 5 de diciembre",
     "horario": "09:00 a 13:00",
     "direccion": "Av. Apoquindo 4500, depto 802, Las Condes"
   },
   "guardado": false,
-  "mensaje": "Listo. Abrí el reclamo técnico TK-4072608 y agendé la visita para el sábado, 5 de diciembre entre 09:00 y 13:00 en Av. Apoquindo 4500, depto 802, Las Condes. El técnico llega identificado con credencial Gtd y te avisaremos por SMS cuando vaya en camino. Debe haber un adulto en el domicilio."
+  "mensaje": "Listo. Abrí el reclamo técnico TK-9236794 y agendé la visita para el sábado, 5 de diciembre entre 09:00 y 13:00 en Av. Apoquindo 4500, depto 802, Las Condes. El técnico llega identificado con credencial Gtd y te avisaremos por SMS cuando vaya en camino. Debe haber un adulto en el domicilio."
 }
