@@ -3,12 +3,6 @@
   "comuna": "Las Condes",
   "bloques": [
     {
-      "bloque_id": "2026-12-05-AM",
-      "fecha": "2026-12-05",
-      "dia": "sábado, 5 de diciembre",
-      "horario": "09:00 a 13:00"
-    },
-    {
       "bloque_id": "2026-12-07-AM",
       "fecha": "2026-12-07",
       "dia": "lunes, 7 de diciembre",
@@ -37,7 +31,13 @@
       "fecha": "2026-12-09",
       "dia": "miércoles, 9 de diciembre",
       "horario": "09:00 a 13:00"
+    },
+    {
+      "bloque_id": "2026-12-09-PM",
+      "fecha": "2026-12-09",
+      "dia": "miércoles, 9 de diciembre",
+      "horario": "14:00 a 18:00"
     }
   ],
-  "mensaje": "Tengo estos horarios para la visita técnica: sábado, 5 de diciembre de 09:00 a 13:00; lunes, 7 de diciembre de 09:00 a 13:00; lunes, 7 de diciembre de 14:00 a 18:00. ¿Cuál te acomoda?"
+  "mensaje": "Tengo estos horarios para la visita técnica: lunes, 7 de diciembre de 09:00 a 13:00; lunes, 7 de diciembre de 14:00 a 18:00; martes, 8 de diciembre de 09:00 a 13:00. ¿Cuál te acomoda?"
 }
