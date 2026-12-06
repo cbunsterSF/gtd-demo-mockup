@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "ticket": "TK-4103559",
+  "ticket": "TK-6833807",
   "tipo": "reclamo_tecnico",
   "atencion": "remota",
   "bpi": "BPI-4021187",
@@ -8,5 +8,5 @@
   "hallazgo": "ROUTER_SIN_RESPUESTA",
   "sla_horas": 4,
   "guardado": false,
-  "mensaje": "Listo. Abrí el reclamo técnico TK-4103559. Nuestro equipo de red lo corrige a distancia en un plazo de hasta 4 horas, sin visita. Te avisaremos cuando esté resuelto; si no mejora, te ofrecemos una visita."
+  "mensaje": "Listo. Abrí el reclamo técnico TK-6833807. Nuestro equipo de red lo corrige a distancia en un plazo de hasta 4 horas, sin visita. Te avisaremos cuando esté resuelto; si no mejora, te ofrecemos una visita."
 }
