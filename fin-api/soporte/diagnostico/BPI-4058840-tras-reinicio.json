@@ -3,7 +3,7 @@
   "bpi": "BPI-4058840",
   "plan": "Fibra 600",
   "velocidad_contratada_mbps": 600,
-  "diagnosticado_en": "2026-12-09T17:52:32.587Z",
+  "diagnosticado_en": "2026-12-10T19:35:03.761Z",
   "hallazgo": "VELOCIDAD_BAJA_RED",
   "accion_sugerida": "ticket_remoto",
   "ont": {
