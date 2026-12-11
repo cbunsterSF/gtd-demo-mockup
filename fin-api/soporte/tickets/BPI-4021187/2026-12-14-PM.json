@@ -1,18 +1,18 @@
 {
   "ok": true,
-  "ticket": "TK-9418659",
+  "ticket": "TK-1994768",
   "tipo": "reclamo_tecnico",
   "atencion": "visita_tecnica",
   "bpi": "BPI-4021187",
   "sintoma": "sin_servicio",
   "hallazgo": "ROUTER_SIN_RESPUESTA",
   "visita": {
-    "visita_id": "VT-7210853",
+    "visita_id": "VT-5934996",
     "fecha": "2026-12-14",
     "dia": "lunes, 14 de diciembre",
     "horario": "14:00 a 18:00",
     "direccion": "Av. Providencia 1208, depto 501, Providencia"
   },
   "guardado": false,
-  "mensaje": "Listo. Abrí el reclamo técnico TK-9418659 y agendé la visita para el lunes, 14 de diciembre entre 14:00 y 18:00 en Av. Providencia 1208, depto 501, Providencia. El técnico llega identificado con credencial Gtd y te avisaremos por SMS cuando vaya en camino. Debe haber un adulto en el domicilio."
+  "mensaje": "Listo. Abrí el reclamo técnico TK-1994768 y agendé la visita para el lunes, 14 de diciembre entre 14:00 y 18:00 en Av. Providencia 1208, depto 501, Providencia. El técnico llega identificado con credencial Gtd y te avisaremos por SMS cuando vaya en camino. Debe haber un adulto en el domicilio."
 }

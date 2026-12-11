@@ -3,18 +3,6 @@
   "comuna": "Providencia",
   "bloques": [
     {
-      "bloque_id": "2026-12-11-AM",
-      "fecha": "2026-12-11",
-      "dia": "viernes, 11 de diciembre",
-      "horario": "09:00 a 13:00"
-    },
-    {
-      "bloque_id": "2026-12-11-PM",
-      "fecha": "2026-12-11",
-      "dia": "viernes, 11 de diciembre",
-      "horario": "14:00 a 18:00"
-    },
-    {
       "bloque_id": "2026-12-12-AM",
       "fecha": "2026-12-12",
       "dia": "sábado, 12 de diciembre",
@@ -37,7 +25,19 @@
       "fecha": "2026-12-15",
       "dia": "martes, 15 de diciembre",
       "horario": "09:00 a 13:00"
+    },
+    {
+      "bloque_id": "2026-12-15-PM",
+      "fecha": "2026-12-15",
+      "dia": "martes, 15 de diciembre",
+      "horario": "14:00 a 18:00"
+    },
+    {
+      "bloque_id": "2026-12-16-AM",
+      "fecha": "2026-12-16",
+      "dia": "miércoles, 16 de diciembre",
+      "horario": "09:00 a 13:00"
     }
   ],
-  "mensaje": "Tengo estos horarios para la visita técnica: viernes, 11 de diciembre de 09:00 a 13:00; viernes, 11 de diciembre de 14:00 a 18:00; sábado, 12 de diciembre de 09:00 a 13:00. ¿Cuál te acomoda?"
+  "mensaje": "Tengo estos horarios para la visita técnica: sábado, 12 de diciembre de 09:00 a 13:00; lunes, 14 de diciembre de 09:00 a 13:00; lunes, 14 de diciembre de 14:00 a 18:00. ¿Cuál te acomoda?"
 }
