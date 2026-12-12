@@ -2,7 +2,7 @@
   "ok": true,
   "bpi": "BPI-4021187",
   "equipo": "router",
-  "reinicio_id": "RB-1187-TPWF3R",
+  "reinicio_id": "RB-1187-TPY6CC",
   "tiempo_estimado_segundos": 120,
   "mensaje": "Listo, envié el reinicio a tu router. Las luces se apagan y vuelven en unos 2 minutos. Avísame cuando la luz de internet esté encendida y lo reviso."
 }

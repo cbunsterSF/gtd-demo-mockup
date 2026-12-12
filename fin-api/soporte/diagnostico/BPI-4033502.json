@@ -3,7 +3,7 @@
   "bpi": "BPI-4033502",
   "plan": "Fibra 600",
   "velocidad_contratada_mbps": 600,
-  "diagnosticado_en": "2026-12-11T20:47:51.026Z",
+  "diagnosticado_en": "2026-12-12T19:33:48.598Z",
   "hallazgo": "FALLA_MASIVA",
   "accion_sugerida": "informar_falla_masiva",
   "falla_id": "FM-25118",
