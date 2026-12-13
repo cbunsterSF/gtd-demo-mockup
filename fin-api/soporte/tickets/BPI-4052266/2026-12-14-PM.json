@@ -1,18 +1,18 @@
 {
   "ok": true,
-  "ticket": "TK-6412843",
+  "ticket": "TK-3543208",
   "tipo": "reclamo_tecnico",
   "atencion": "visita_tecnica",
   "bpi": "BPI-4052266",
   "sintoma": "wifi_debil",
   "hallazgo": "WIFI_CONGESTIONADO",
   "visita": {
-    "visita_id": "VT-6030240",
+    "visita_id": "VT-4527794",
     "fecha": "2026-12-14",
     "dia": "lunes, 14 de diciembre",
     "horario": "14:00 a 18:00",
     "direccion": "Av. Vitacura 3520, depto 61, Vitacura"
   },
   "guardado": false,
-  "mensaje": "Listo. Abrí el reclamo técnico TK-6412843 y agendé la visita para el lunes, 14 de diciembre entre 14:00 y 18:00 en Av. Vitacura 3520, depto 61, Vitacura. El técnico llega identificado con credencial Gtd y te avisaremos por SMS cuando vaya en camino. Debe haber un adulto en el domicilio."
+  "mensaje": "Listo. Abrí el reclamo técnico TK-3543208 y agendé la visita para el lunes, 14 de diciembre entre 14:00 y 18:00 en Av. Vitacura 3520, depto 61, Vitacura. El técnico llega identificado con credencial Gtd y te avisaremos por SMS cuando vaya en camino. Debe haber un adulto en el domicilio."
 }
