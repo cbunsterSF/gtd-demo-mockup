@@ -3,7 +3,7 @@
   "bpi": "BPI-4061395",
   "plan": "Fibra 600",
   "velocidad_contratada_mbps": 600,
-  "diagnosticado_en": "2026-12-13T19:00:25.733Z",
+  "diagnosticado_en": "2026-12-14T18:22:55.772Z",
   "hallazgo": "SERVICIO_SUSPENDIDO",
   "accion_sugerida": "regularizar_pago",
   "ont": {

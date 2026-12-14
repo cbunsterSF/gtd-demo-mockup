@@ -3,18 +3,6 @@
   "comuna": "Las Condes",
   "bloques": [
     {
-      "bloque_id": "2026-12-14-AM",
-      "fecha": "2026-12-14",
-      "dia": "lunes, 14 de diciembre",
-      "horario": "09:00 a 13:00"
-    },
-    {
-      "bloque_id": "2026-12-14-PM",
-      "fecha": "2026-12-14",
-      "dia": "lunes, 14 de diciembre",
-      "horario": "14:00 a 18:00"
-    },
-    {
       "bloque_id": "2026-12-15-AM",
       "fecha": "2026-12-15",
       "dia": "martes, 15 de diciembre",
@@ -37,7 +25,19 @@
       "fecha": "2026-12-16",
       "dia": "miércoles, 16 de diciembre",
       "horario": "14:00 a 18:00"
+    },
+    {
+      "bloque_id": "2026-12-17-AM",
+      "fecha": "2026-12-17",
+      "dia": "jueves, 17 de diciembre",
+      "horario": "09:00 a 13:00"
+    },
+    {
+      "bloque_id": "2026-12-17-PM",
+      "fecha": "2026-12-17",
+      "dia": "jueves, 17 de diciembre",
+      "horario": "14:00 a 18:00"
     }
   ],
-  "mensaje": "Tengo estos horarios para la visita técnica: lunes, 14 de diciembre de 09:00 a 13:00; lunes, 14 de diciembre de 14:00 a 18:00; martes, 15 de diciembre de 09:00 a 13:00. ¿Cuál te acomoda?"
+  "mensaje": "Tengo estos horarios para la visita técnica: martes, 15 de diciembre de 09:00 a 13:00; martes, 15 de diciembre de 14:00 a 18:00; miércoles, 16 de diciembre de 09:00 a 13:00. ¿Cuál te acomoda?"
 }
