@@ -91,6 +91,7 @@ La configuración completa para Intercom está en [`fin/sin-internet.md`](fin/si
 | 16.543.210-K | 3520 | Wi-Fi congestionado |
 | 16.543.210-K | 6200 | Velocidad baja por un perfil mal configurado; reclamo remoto |
 | 13.579.246-2 | 1300 | Servicio suspendido por deuda |
+| 11.111.111-1 | cualquiera de los anteriores | Christopher, cliente de presentación con los 6 servicios: Fin pregunta cuál tiene el problema |
 
 ```bash
 curl -X POST http://localhost:3000/api/soporte/cliente \

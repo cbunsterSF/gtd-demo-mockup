@@ -291,7 +291,7 @@ Créalas en *Fin AI Agent → Procedures → Simulations*. Cada una es un client
 
 ## 7. Guion para la demo
 
-Tres conversaciones de unos 2 minutos cada una muestran el valor sin repetir:
+Tres conversaciones de unos 2 minutos cada una muestran el valor sin repetir. Si prefieres usar un solo cliente, las tres funcionan con `11.111.111-1` (Christopher): elige Av. Providencia 1208, Av. Grecia 1850 o Av. Vitacura 3520 cuando Fin pregunte la dirección.
 
 1. **Resolución completa (reinicio).** Con `12.345.678-5` / `1208`. Muestra que Fin no se queda en "reinicia tu router": revisa el equipo, lo reinicia él mismo y confirma con datos que volvió.
 2. **Falla masiva.** Con `15.678.234-3` / `1850`. Muestra que Fin evita un reclamo y una visita innecesarios, y que en un corte grande desvía cientos de contactos del call center.
@@ -309,5 +309,7 @@ Para terminar, abre la conversación en el Inbox y muestra los atributos llenos 
 | 16.543.210-K | 3520 | BPI-4052266, Fibra 800, Vitacura | Wi-Fi congestionado |
 | 16.543.210-K | 6200 | BPI-4058840, Fibra 600, La Reina | Perfil de 200 Mbps en un plan de 600; reclamo remoto |
 | 13.579.246-2 | 1300 | BPI-4061395, Fibra 600, Providencia | Suspendido por deuda de $31.980 |
+
+**Cliente de presentación.** Para mostrar todos los casos con un solo cliente, usa el RUT `11.111.111-1` (Christopher) con cualquiera de los números de la tabla, por ejemplo `1850`. Tiene los 6 servicios. Fin responde "Gracias, Christopher. Veo 6 servicios a tu nombre…" y pregunta cuál tiene el problema; el cliente elige la dirección y cada una sigue su escenario. Empieza por Av. Grecia 1850, Ñuñoa (falla masiva).
 
 Los RUT son de prueba y no corresponden a personas. La falla masiva se mueve con el reloj: siempre empezó hace unos 95 minutos y termina en unos 140.
