@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "cliente_verificado": true,
+  "rut": "11.111.111-1",
+  "nombre": "Christopher",
+  "cantidad_servicios": 6,
+  "servicios": [
+    {
+      "bpi": "BPI-4033502",
+      "tipo": "Internet Fibra",
+      "plan": "Fibra 600",
+      "velocidad_contratada_mbps": 600,
+      "direccion": "Av. Grecia 1850, Ñuñoa",
+      "comuna": "Ñuñoa",
+      "estado_servicio": "activo"
+    },
+    {
+      "bpi": "BPI-4021187",
+      "tipo": "Internet Fibra",
+      "plan": "Fibra 800",
+      "velocidad_contratada_mbps": 800,
+      "direccion": "Av. Providencia 1208, depto 501, Providencia",
+      "comuna": "Providencia",
+      "estado_servicio": "activo"
+    },
+    {
+      "bpi": "BPI-4047719",
+      "tipo": "Internet Fibra",
+      "plan": "Fibra Pro 2000",
+      "velocidad_contratada_mbps": 2000,
+      "direccion": "Av. Apoquindo 4500, depto 802, Las Condes",
+      "comuna": "Las Condes",
+      "estado_servicio": "activo"
+    },
+    {
+      "bpi": "BPI-4052266",
+      "tipo": "Internet Fibra",
+      "plan": "Fibra 800",
+      "velocidad_contratada_mbps": 800,
+      "direccion": "Av. Vitacura 3520, depto 61, Vitacura",
+      "comuna": "Vitacura",
+      "estado_servicio": "activo"
+    },
+    {
+      "bpi": "BPI-4058840",
+      "tipo": "Internet Fibra",
+      "plan": "Fibra 600",
+      "velocidad_contratada_mbps": 600,
+      "direccion": "Av. Larraín 6200, La Reina",
+      "comuna": "La Reina",
+      "estado_servicio": "activo"
+    },
+    {
+      "bpi": "BPI-4061395",
+      "tipo": "Internet Fibra",
+      "plan": "Fibra 600",
+      "velocidad_contratada_mbps": 600,
+      "direccion": "Los Leones 1300, depto 34, Providencia",
+      "comuna": "Providencia",
+      "estado_servicio": "suspendido_por_deuda",
+      "deuda_clp": 31980
+    }
+  ],
+  "mensaje": "Gracias, Christopher. Veo 6 servicios a tu nombre: Av. Grecia 1850, Ñuñoa; Av. Providencia 1208, depto 501, Providencia; Av. Apoquindo 4500, depto 802, Las Condes; Av. Vitacura 3520, depto 61, Vitacura; Av. Larraín 6200, La Reina y Los Leones 1300, depto 34, Providencia. ¿Cuál tiene el problema?"
+}
