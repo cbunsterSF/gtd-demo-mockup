@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "ticket": "TK-2523705",
+  "tipo": "reclamo_tecnico",
+  "atencion": "visita_tecnica",
+  "bpi": "BPI-4058840",
+  "sintoma": "lento",
+  "hallazgo": "VELOCIDAD_BAJA_RED",
+  "visita": {
+    "visita_id": "VT-2996377",
+    "fecha": "2026-12-18",
+    "dia": "viernes, 18 de diciembre",
+    "horario": "09:00 a 13:00",
+    "direccion": "Av. Larraín 6200, La Reina"
+  },
+  "guardado": false,
+  "mensaje": "Listo. Abrí el reclamo técnico TK-2523705 y agendé la visita para el viernes, 18 de diciembre entre 09:00 y 13:00 en Av. Larraín 6200, La Reina. El técnico llega identificado con credencial Gtd y te avisaremos por SMS cuando vaya en camino. Debe haber un adulto en el domicilio."
+}
