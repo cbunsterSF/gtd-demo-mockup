@@ -3,18 +3,6 @@
   "comuna": "La Reina",
   "bloques": [
     {
-      "bloque_id": "2026-12-18-AM",
-      "fecha": "2026-12-18",
-      "dia": "viernes, 18 de diciembre",
-      "horario": "09:00 a 13:00"
-    },
-    {
-      "bloque_id": "2026-12-18-PM",
-      "fecha": "2026-12-18",
-      "dia": "viernes, 18 de diciembre",
-      "horario": "14:00 a 18:00"
-    },
-    {
       "bloque_id": "2026-12-19-AM",
       "fecha": "2026-12-19",
       "dia": "sábado, 19 de diciembre",
@@ -37,7 +25,19 @@
       "fecha": "2026-12-22",
       "dia": "martes, 22 de diciembre",
       "horario": "09:00 a 13:00"
+    },
+    {
+      "bloque_id": "2026-12-22-PM",
+      "fecha": "2026-12-22",
+      "dia": "martes, 22 de diciembre",
+      "horario": "14:00 a 18:00"
+    },
+    {
+      "bloque_id": "2026-12-23-AM",
+      "fecha": "2026-12-23",
+      "dia": "miércoles, 23 de diciembre",
+      "horario": "09:00 a 13:00"
     }
   ],
-  "mensaje": "Tengo estos horarios para la visita técnica: viernes, 18 de diciembre de 09:00 a 13:00; viernes, 18 de diciembre de 14:00 a 18:00; sábado, 19 de diciembre de 09:00 a 13:00. ¿Cuál te acomoda?"
+  "mensaje": "Tengo estos horarios para la visita técnica: sábado, 19 de diciembre de 09:00 a 13:00; lunes, 21 de diciembre de 09:00 a 13:00; lunes, 21 de diciembre de 14:00 a 18:00. ¿Cuál te acomoda?"
 }
