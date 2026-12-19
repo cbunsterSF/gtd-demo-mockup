@@ -3,12 +3,6 @@
   "comuna": "Ñuñoa",
   "bloques": [
     {
-      "bloque_id": "2026-12-19-AM",
-      "fecha": "2026-12-19",
-      "dia": "sábado, 19 de diciembre",
-      "horario": "09:00 a 13:00"
-    },
-    {
       "bloque_id": "2026-12-21-AM",
       "fecha": "2026-12-21",
       "dia": "lunes, 21 de diciembre",
@@ -37,7 +31,13 @@
       "fecha": "2026-12-23",
       "dia": "miércoles, 23 de diciembre",
       "horario": "09:00 a 13:00"
+    },
+    {
+      "bloque_id": "2026-12-23-PM",
+      "fecha": "2026-12-23",
+      "dia": "miércoles, 23 de diciembre",
+      "horario": "14:00 a 18:00"
     }
   ],
-  "mensaje": "Tengo estos horarios para la visita técnica: sábado, 19 de diciembre de 09:00 a 13:00; lunes, 21 de diciembre de 09:00 a 13:00; lunes, 21 de diciembre de 14:00 a 18:00. ¿Cuál te acomoda?"
+  "mensaje": "Tengo estos horarios para la visita técnica: lunes, 21 de diciembre de 09:00 a 13:00; lunes, 21 de diciembre de 14:00 a 18:00; martes, 22 de diciembre de 09:00 a 13:00. ¿Cuál te acomoda?"
 }
