@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "ticket": "TK-4204503",
+  "ticket": "TK-8830276",
   "tipo": "reclamo_tecnico",
   "atencion": "remota",
   "bpi": "BPI-4052266",
@@ -8,5 +8,5 @@
   "hallazgo": "WIFI_CONGESTIONADO",
   "sla_horas": 4,
   "guardado": false,
-  "mensaje": "Listo. Abrí el reclamo técnico TK-4204503. Nuestro equipo de red lo corrige a distancia en un plazo de hasta 4 horas, sin visita. Te avisaremos cuando esté resuelto; si no mejora, te ofrecemos una visita."
+  "mensaje": "Listo. Abrí el reclamo técnico TK-8830276. Nuestro equipo de red lo corrige a distancia en un plazo de hasta 4 horas, sin visita. Te avisaremos cuando esté resuelto; si no mejora, te ofrecemos una visita."
 }
