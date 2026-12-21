@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "ticket": "TK-1633507",
+  "ticket": "TK-1597137",
   "tipo": "reclamo_tecnico",
   "atencion": "remota",
   "bpi": "BPI-4058840",
@@ -8,5 +8,5 @@
   "hallazgo": "VELOCIDAD_BAJA_RED",
   "sla_horas": 4,
   "guardado": false,
-  "mensaje": "Listo. Abrí el reclamo técnico TK-1633507. Nuestro equipo de red lo corrige a distancia en un plazo de hasta 4 horas, sin visita. Te avisaremos cuando esté resuelto; si no mejora, te ofrecemos una visita."
+  "mensaje": "Listo. Abrí el reclamo técnico TK-1597137. Nuestro equipo de red lo corrige a distancia en un plazo de hasta 4 horas, sin visita. Te avisaremos cuando esté resuelto; si no mejora, te ofrecemos una visita."
 }
