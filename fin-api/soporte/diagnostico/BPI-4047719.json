@@ -3,7 +3,7 @@
   "bpi": "BPI-4047719",
   "plan": "Fibra Pro 2000",
   "velocidad_contratada_mbps": 2000,
-  "diagnosticado_en": "2026-12-23T11:26:09.203Z",
+  "diagnosticado_en": "2026-12-24T11:25:25.662Z",
   "hallazgo": "SIN_SENAL_OPTICA",
   "accion_sugerida": "visita_tecnica",
   "reinicio_resuelve": false,
@@ -11,7 +11,7 @@
     "estado": "sin_senal",
     "luz_los": "roja",
     "potencia_dbm": null,
-    "ultima_senal": "2026-12-23T05:56:09.203Z"
+    "ultima_senal": "2026-12-24T05:55:25.662Z"
   },
   "router": {
     "estado": "en_linea",
