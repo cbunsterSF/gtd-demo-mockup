@@ -1,18 +1,18 @@
 {
   "ok": true,
-  "ticket": "TK-4928517",
+  "ticket": "TK-2205726",
   "tipo": "reclamo_tecnico",
   "atencion": "visita_tecnica",
   "bpi": "BPI-4058840",
   "sintoma": "lento",
   "hallazgo": "VELOCIDAD_BAJA_RED",
   "visita": {
-    "visita_id": "VT-3986632",
+    "visita_id": "VT-3171646",
     "fecha": "2026-12-28",
     "dia": "lunes, 28 de diciembre",
     "horario": "14:00 a 18:00",
     "direccion": "Av. Larraín 6200, La Reina"
   },
   "guardado": false,
-  "mensaje": "Listo. Abrí el reclamo técnico TK-4928517 y agendé la visita para el lunes, 28 de diciembre entre 14:00 y 18:00 en Av. Larraín 6200, La Reina. El técnico llega identificado con credencial Gtd y te avisaremos por SMS cuando vaya en camino. Debe haber un adulto en el domicilio."
+  "mensaje": "Listo. Abrí el reclamo técnico TK-2205726 y agendé la visita para el lunes, 28 de diciembre entre 14:00 y 18:00 en Av. Larraín 6200, La Reina. El técnico llega identificado con credencial Gtd y te avisaremos por SMS cuando vaya en camino. Debe haber un adulto en el domicilio."
 }

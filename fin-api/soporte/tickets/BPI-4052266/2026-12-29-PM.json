@@ -1,18 +1,18 @@
 {
   "ok": true,
-  "ticket": "TK-2209442",
+  "ticket": "TK-8472514",
   "tipo": "reclamo_tecnico",
   "atencion": "visita_tecnica",
   "bpi": "BPI-4052266",
   "sintoma": "wifi_debil",
   "hallazgo": "WIFI_CONGESTIONADO",
   "visita": {
-    "visita_id": "VT-5637640",
+    "visita_id": "VT-6769529",
     "fecha": "2026-12-29",
     "dia": "martes, 29 de diciembre",
     "horario": "14:00 a 18:00",
     "direccion": "Av. Vitacura 3520, depto 61, Vitacura"
   },
   "guardado": false,
-  "mensaje": "Listo. Abrí el reclamo técnico TK-2209442 y agendé la visita para el martes, 29 de diciembre entre 14:00 y 18:00 en Av. Vitacura 3520, depto 61, Vitacura. El técnico llega identificado con credencial Gtd y te avisaremos por SMS cuando vaya en camino. Debe haber un adulto en el domicilio."
+  "mensaje": "Listo. Abrí el reclamo técnico TK-8472514 y agendé la visita para el martes, 29 de diciembre entre 14:00 y 18:00 en Av. Vitacura 3520, depto 61, Vitacura. El técnico llega identificado con credencial Gtd y te avisaremos por SMS cuando vaya en camino. Debe haber un adulto en el domicilio."
 }
