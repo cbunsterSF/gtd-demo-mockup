@@ -1,7 +1,7 @@
 {
   "ok": true,
   "descripcion": "API de soporte técnico Gtd (mockup) en archivos JSON. Datos ficticios. Ver fin/sin-internet.md.",
-  "generado": "2026-12-27T11:07:21.251Z",
+  "generado": "2026-12-28T12:58:50.259Z",
   "rutas": [
     "cliente/{rut}/{numero_direccion}.json",
     "fallas/{bpi}.json",
