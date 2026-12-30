@@ -3,18 +3,6 @@
   "comuna": "Las Condes",
   "bloques": [
     {
-      "bloque_id": "2026-12-30-AM",
-      "fecha": "2026-12-30",
-      "dia": "miércoles, 30 de diciembre",
-      "horario": "09:00 a 13:00"
-    },
-    {
-      "bloque_id": "2026-12-30-PM",
-      "fecha": "2026-12-30",
-      "dia": "miércoles, 30 de diciembre",
-      "horario": "14:00 a 18:00"
-    },
-    {
       "bloque_id": "2026-12-31-AM",
       "fecha": "2026-12-31",
       "dia": "jueves, 31 de diciembre",
@@ -37,7 +25,19 @@
       "fecha": "2027-01-01",
       "dia": "viernes, 1 de enero",
       "horario": "14:00 a 18:00"
+    },
+    {
+      "bloque_id": "2027-01-02-AM",
+      "fecha": "2027-01-02",
+      "dia": "sábado, 2 de enero",
+      "horario": "09:00 a 13:00"
+    },
+    {
+      "bloque_id": "2027-01-04-AM",
+      "fecha": "2027-01-04",
+      "dia": "lunes, 4 de enero",
+      "horario": "09:00 a 13:00"
     }
   ],
-  "mensaje": "Tengo estos horarios para la visita técnica: miércoles, 30 de diciembre de 09:00 a 13:00; miércoles, 30 de diciembre de 14:00 a 18:00; jueves, 31 de diciembre de 09:00 a 13:00. ¿Cuál te acomoda?"
+  "mensaje": "Tengo estos horarios para la visita técnica: jueves, 31 de diciembre de 09:00 a 13:00; jueves, 31 de diciembre de 14:00 a 18:00; viernes, 1 de enero de 09:00 a 13:00. ¿Cuál te acomoda?"
 }
