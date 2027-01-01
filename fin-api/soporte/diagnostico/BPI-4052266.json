@@ -3,7 +3,7 @@
   "bpi": "BPI-4052266",
   "plan": "Fibra 800",
   "velocidad_contratada_mbps": 800,
-  "diagnosticado_en": "2026-12-31T12:14:29.941Z",
+  "diagnosticado_en": "2027-01-01T12:43:50.393Z",
   "hallazgo": "WIFI_CONGESTIONADO",
   "accion_sugerida": "optimizar_wifi",
   "ont": {
