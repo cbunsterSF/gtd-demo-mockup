@@ -3,12 +3,6 @@
   "comuna": "Providencia",
   "bloques": [
     {
-      "bloque_id": "2027-01-02-AM",
-      "fecha": "2027-01-02",
-      "dia": "sábado, 2 de enero",
-      "horario": "09:00 a 13:00"
-    },
-    {
       "bloque_id": "2027-01-04-AM",
       "fecha": "2027-01-04",
       "dia": "lunes, 4 de enero",
@@ -37,7 +31,13 @@
       "fecha": "2027-01-06",
       "dia": "miércoles, 6 de enero",
       "horario": "09:00 a 13:00"
+    },
+    {
+      "bloque_id": "2027-01-06-PM",
+      "fecha": "2027-01-06",
+      "dia": "miércoles, 6 de enero",
+      "horario": "14:00 a 18:00"
     }
   ],
-  "mensaje": "Tengo estos horarios para la visita técnica: sábado, 2 de enero de 09:00 a 13:00; lunes, 4 de enero de 09:00 a 13:00; lunes, 4 de enero de 14:00 a 18:00. ¿Cuál te acomoda?"
+  "mensaje": "Tengo estos horarios para la visita técnica: lunes, 4 de enero de 09:00 a 13:00; lunes, 4 de enero de 14:00 a 18:00; martes, 5 de enero de 09:00 a 13:00. ¿Cuál te acomoda?"
 }
